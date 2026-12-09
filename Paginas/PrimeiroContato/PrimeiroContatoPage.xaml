@@ -1,0 +1,99 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="AplicativoDeTarefas.Paginas.PrimeiroContato.PrimeiroContatoPage"
+             Shell.NavBarIsVisible="False"
+             xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.PrimeiroContato"
+             x:DataType="ViewModel:PrimeiroContatoViewModel"
+             xmlns:Formulario="clr-namespace:AplicativoDeTarefas.Paginas.Login.Formularios"
+             Title="PrimeiroContatoPage">
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="White"
+                                   StatusBarStyle="DarkContent"/>
+    </ContentPage.Behaviors>
+    
+    <!-- Apresentação  -->
+    <Grid RowDefinitions="0.4*,*">
+        <Grid x:Name="ContainerBemVindo"
+              Grid.RowSpan="2">
+            <Image Source="fundo.jpg"
+                   Margin="20"
+                   HeightRequest="350"
+                   VerticalOptions="Start"
+                   WidthRequest="350"
+                   Aspect="Fill"/>
+        
+            <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="Bem Vindo!"
+                           x:Name="Titulo"
+                           FontAttributes="Bold"
+                           TextColor="#6F4E37"
+                           HorizontalOptions="Center"
+                           FontSize="30"/>
+                    <Label Text="Pronto para organizar seu dia?"
+                           x:Name="Mensagem"
+                           HorizontalTextAlignment="Center"
+                           TextColor="#6F4E37"
+                           FontSize="19"/>
+            </VerticalStackLayout>
+            
+       
+
+            <Button Text="Proximo"
+                    Command="{Binding AvancarParaEntrarCommand}"
+                    x:Name="btnProximo"
+                    Background="#6F4E37"
+                    HeightRequest="60"
+                    WidthRequest="190"
+                    Margin="30"
+                    VerticalOptions="End"
+                    HorizontalOptions="End"/>
+        </Grid>
+
+        <!-- Borda que fica o formulario-->
+        <Border x:Name="Formulario"
+                TranslationY="700"
+                IsVisible="False"
+                StrokeThickness="1"
+                Padding="20"
+                StrokeShape="RoundRectangle 35,35,0,0"
+                Background="White"
+                Grid.Row="1">
+
+            <VerticalStackLayout Padding="20">
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="20"
+                      Margin="0,0,0,30">
+                    <Button Text="Entrar"
+                            Background="#306F4E37"
+                            Command="{Binding AvancarParaEntrarCommand}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding IsEntrar}"
+                                         Value="true">
+                                <Setter Property="Background" Value="#6F4E37"/>
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button Text="Registrar"
+                            Background="#306F4E37"
+                            Command="{Binding EtapaRegistrarCommand}"
+                            Grid.Column="1">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding IsRegistrar}"
+                                         Value="true">
+                                <Setter Property="Background" Value="#6F4E37"/>
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </Grid>
+                <Formulario:FormLogin Show="{Binding IsEntrar}"/>
+                <Formulario:FormRegistrarUsuario Show="{Binding IsRegistrar}"/>
+
+            </VerticalStackLayout>
+            
+            
+        </Border>
+    </Grid>
+</ContentPage>

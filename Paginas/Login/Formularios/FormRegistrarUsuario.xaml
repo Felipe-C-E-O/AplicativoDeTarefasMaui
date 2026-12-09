@@ -1,0 +1,63 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AplicativoDeTarefas.Paginas.Login.Formularios.FormRegistrarUsuario">
+
+    <VerticalStackLayout>
+        
+        <Label 
+          Margin="0,0,0,35"
+          FontSize="18"
+          TextColor="#6F4E37"
+          FontAttributes="Bold"
+          Text="Vamos Criar seu acesso !"
+          HorizontalOptions="Center" />
+        
+        
+        <Label Text="Nome : "
+             TextColor="#6F4E37"/>
+        
+        <Border StrokeShape="RoundRectangle 15"
+              Margin="0,0,0,15"
+              Stroke="#6F4E37">
+            <Entry Placeholder="Digite seu Nome"
+                 TextTransform="Uppercase"
+                 PlaceholderColor="#6F4E37"
+                 TextColor="#6F4E37"/>
+        </Border>
+
+        <Label Text="Telefone : "
+             TextColor="#6F4E37"/>
+
+        <Border StrokeShape="RoundRectangle 15"
+              Margin="0,0,0,15"
+              Stroke="#6F4E37">
+            <Entry Placeholder="Digite sua senha"
+                 PlaceholderColor="#6F4E37"
+                 TextColor="#6F4E37"/>
+        </Border>
+
+        <Label Text="Email : "
+                TextColor="#6F4E37"/>
+
+        <Border StrokeShape="RoundRectangle 15"
+                  Margin="0,0,0,15"
+                  Stroke="#6F4E37">
+            <Entry Placeholder="Digite seu Email"
+                     PlaceholderColor="#6F4E37"
+                     TextColor="#6F4E37"/>        
+        </Border>
+        <Label Text="Senha : "
+         TextColor="#6F4E37"/>
+
+        <Border StrokeShape="RoundRectangle 15"
+           Margin="0,0,0,15"
+           Stroke="#6F4E37">
+            <Entry Placeholder="Digite uma senha"
+              PlaceholderColor="#6F4E37"
+              TextColor="#6F4E37"/>
+        </Border>
+
+        <Button Text="Registrar Usuario"
+              Background="#6F4E37"/>
+    </VerticalStackLayout>
+</ContentView>

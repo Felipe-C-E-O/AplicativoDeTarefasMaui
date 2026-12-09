@@ -1,0 +1,39 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             x:Class="AplicativoDeTarefas.Paginas.Login.Formularios.FormLogin">
+    
+    <VerticalStackLayout>
+        <Label 
+            Margin="0,0,0,35"
+            FontSize="18"
+            TextColor="#6F4E37"
+            FontAttributes="Bold"
+            Text="Muito bom te ver novamente !"
+            HorizontalOptions="Center" />
+        <Label Text="Email : "
+               TextColor="#6F4E37"/>
+        <Border StrokeShape="RoundRectangle 15"
+                Margin="0,0,0,35"
+                Stroke="#6F4E37">
+            <Entry Placeholder="Digite seu Email"
+                   TextTransform="Uppercase"
+                   PlaceholderColor="#6F4E37"
+                   TextColor="#6F4E37"/>
+        </Border>
+       
+        <Label Text="Senha : "
+               TextColor="#6F4E37"/>
+
+        <Border StrokeShape="RoundRectangle 15"
+                Margin="0,0,0,35"
+                Stroke="#6F4E37">
+            <Entry Placeholder="Digite sua senha"
+                   PlaceholderColor="#6F4E37"
+                   TextColor="#6F4E37"/>
+        </Border>
+
+        <Button Text="Entrar"
+                Background="#6F4E37"/>
+    </VerticalStackLayout>
+    
+</ContentView>
