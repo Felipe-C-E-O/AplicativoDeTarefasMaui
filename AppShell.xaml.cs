@@ -1,4 +1,5 @@
 ﻿using AplicativoDeTarefas.Paginas.Login;
+using AplicativoDeTarefas.Paginas.Principal;
 
 namespace AplicativoDeTarefas
 {
@@ -7,7 +8,7 @@ namespace AplicativoDeTarefas
         public AppShell()
         {
             InitializeComponent();
-            
+            Routing.RegisterRoute(nameof(PrincipalPage), typeof(PrincipalPage));
         }
     }
 }

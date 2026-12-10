@@ -4,6 +4,9 @@ using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Http;
 using AplicativoDeTarefas.Services;
+using AplicativoDeTarefas.HttpTratamento;
+using AplicativoDeTarefas.Paginas.Principal;
+using AplicativoDeTarefas.Session;
 
 namespace AplicativoDeTarefas
 {
@@ -23,16 +26,22 @@ namespace AplicativoDeTarefas
                     fonts.AddFont("Poppins-Regular.ttf", "PoppinsRegular");
                     fonts.AddFont("Poppins-ExtraBold.ttf", "PoppinsExtraBold");
                 });
-
+            // SessionService
+            builder.Services.AddSingleton<ISessionService, SessionService>();
             // Httpservice
-            var apiBaseUrl = new Uri("http://10.208.239.190:5050/");
+            var apiBaseUrl = new Uri("http://192.168.1.101:5050/");
+            builder.Services.AddTransient<TratamentoErroHttpHandler>();
             builder.Services.AddHttpClient<IUsuarioService, UsuarioService>(client =>
             {
                 client.BaseAddress = apiBaseUrl;
                 client.Timeout = TimeSpan.FromSeconds(30);
-            });
-            // ViewModel
+            })
+                .AddHttpMessageHandler<TratamentoErroHttpHandler>();
+
+            // ViewModel e Pages
             builder.Services.AddTransient<PrimeiroContatoViewModel>();
+
+            builder.Services.AddTransient<PrincipalPage>();
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif

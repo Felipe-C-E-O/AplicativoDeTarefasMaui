@@ -1,4 +1,7 @@
-﻿using AplicativoDeTarefas.Services;
+﻿using AplicativoDeTarefas.HttpTratamento;
+using AplicativoDeTarefas.Models;
+using AplicativoDeTarefas.Paginas.Principal;
+using AplicativoDeTarefas.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -12,6 +15,12 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
     }
     public partial class PrimeiroContatoViewModel : ObservableObject
     {
+        #region Propriedade
+        [ObservableProperty]
+        private string nome;
+        [ObservableProperty]
+        private string telefone;
+
         [ObservableProperty]
         private string email;
 
@@ -21,7 +30,17 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
         [ObservableProperty]
         private EtapaPrimeiroContato etapaAtual;
 
+        [ObservableProperty]
+        private bool _isBuzy;
+
+        [ObservableProperty]
+        private string mensagemErro;
+        [ObservableProperty]
+        private bool mostrarAlertaErro;
+
         private readonly IUsuarioService _usuarioService;
+        #endregion
+
         public PrimeiroContatoViewModel(IUsuarioService usuarioService)
         {
             _usuarioService = usuarioService;
@@ -42,21 +61,99 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
         private void AvancarParaEntrar()
         {
             EtapaAtual = EtapaPrimeiroContato.Entrar;
+            LimparCampos();
         }
 
         [RelayCommand]
         private void EtapaRegistrar()
         {
             EtapaAtual = EtapaPrimeiroContato.Registrar;
+            LimparCampos();
         }
 
         [RelayCommand]
         private async Task Login()
         {
-            if(await _usuarioService.Login(Email,Senha))
+            if (IsBuzy) return;
+            IsBuzy = true;
+            try
             {
-                await Shell.Current.DisplayAlertAsync("Deu certo", "Login Feito", "OK");
+                if (!ValidarCamposDeLogin())
+                    throw new Exception("Por favor Digite o Email e a Senha !!");
+
+                if (await _usuarioService.Login(Email, Senha))
+                    await Shell.Current.GoToAsync($"//{nameof(PrincipalPage)}");
+
+            }catch(ApiException ex)
+            {
+                MostrarAlertaErro = true;
+                MensagemErro = $"{ex.Message}";
+            }
+            catch(Exception ex)
+            {
+                //await Shell.Current.DisplayAlertAsync("Erro", $"Servidor Offine \n{ex.Message}", "OK");
+                MostrarAlertaErro = true;
+                MensagemErro = $"{ex.Message}";
+            }
+            finally
+            {
+                IsBuzy = false;
+               
+            }
+            
+           
+           
+        }
+
+        [RelayCommand]
+        private async Task CriarUsuario()
+        {
+            if (IsBuzy) return;
+            IsBuzy = true;
+            try
+            {
+                var usuario = new CriarUsuarioDto
+                {
+                     Nome = Nome,
+                     Telefone = Telefone,
+                     Email = Email,
+                     Senha = Senha
+                };
+                await _usuarioService.CriarUsuario(usuario);
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Erro", $"Servidor Offine \n{ex.Message}", "OK");
+            }
+            finally
+            {
+                IsBuzy = false;
+                LimparCampos();
             }
         }
+
+        private void LimparCampos()
+        {
+            Email = string.Empty;
+            Senha = string.Empty;
+            Telefone = string.Empty;
+            Nome = string.Empty;
+
+        }
+
+        private bool ValidarCamposDeLogin()
+        {
+            if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrEmpty(Email))
+                return false;
+            if (string.IsNullOrWhiteSpace(Senha) || string.IsNullOrEmpty(Email))
+                return false;
+            return true;
+
+        }
+
+        //Desenvolver Tela Princiapal
+        //Desenvolver verificação de Login para ir Para Tela Principal
+        //Desenvolver Algo para mostrar mensagem de usuario ou senha nao existe 
+
     }
 }

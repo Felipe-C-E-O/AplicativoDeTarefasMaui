@@ -1,5 +1,9 @@
 ﻿
 
+using AplicativoDeTarefas.Models;
+using System.Net;
+using System.Net.Http.Json;
+
 namespace AplicativoDeTarefas.Services
 {
     public class UsuarioService : IUsuarioService
@@ -14,23 +18,13 @@ namespace AplicativoDeTarefas.Services
         {
             var emailescapado = Uri.EscapeDataString(email.Trim());
             var senhaEscapado = Uri.EscapeDataString(senha.Trim());
-            try
-            {
+          
                 var resposta = await _httpCliente.GetAsync($"Usuario/Login?email={emailescapado}&senha={senhaEscapado}");
-                if(resposta != null && resposta.IsSuccessStatusCode)
-                {
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch(Exception ex)
-            {
-                await Shell.Current.DisplayAlertAsync("Erro", $"{ex.Message}", "OK");
-                return false;
-            }
+                return true;
+        }
+        public async Task CriarUsuario(CriarUsuarioDto usuario)
+        {
+            var resposta = await _httpCliente.PostAsJsonAsync("Usuario/Criar", usuario);
         }
     }
 }

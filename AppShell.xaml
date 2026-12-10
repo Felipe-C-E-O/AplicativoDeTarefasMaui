@@ -5,11 +5,16 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:AplicativoDeTarefas"
     xmlns:PrimeiroContato="clr-namespace:AplicativoDeTarefas.Paginas.PrimeiroContato"
+    xmlns:Principal="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
     Title="AplicativoDeTarefas">
 
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate PrimeiroContato:PrimeiroContatoPage}"
         Route="MainPage" />
-
+    <ShellContent
+        Title="Principal"
+        Shell.NavBarIsVisible="False"
+        ContentTemplate="{DataTemplate Principal:PrincipalPage}"
+        Route="PrincipalPage"/>
 </Shell>

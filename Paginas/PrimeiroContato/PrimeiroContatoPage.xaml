@@ -6,6 +6,7 @@
              xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.PrimeiroContato"
              x:DataType="ViewModel:PrimeiroContatoViewModel"
              xmlns:Formulario="clr-namespace:AplicativoDeTarefas.Paginas.Login.Formularios"
+             xmlns:Alerta="clr-namespace:AplicativoDeTarefas.Componentes.Alertas"
              Title="PrimeiroContatoPage">
     <ContentPage.Behaviors>
         <toolkit:StatusBarBehavior StatusBarColor="White"
@@ -92,11 +93,27 @@
                                       Email="{Binding Email ,Mode=TwoWay}"
                                       Senha="{Binding Senha,Mode=TwoWay}"
                                       Command="{Binding LoginCommand}"/>
-                <Formulario:FormRegistrarUsuario Show="{Binding IsRegistrar}"/>
+                <Formulario:FormRegistrarUsuario Show="{Binding IsRegistrar}"
+                                                 Command="{Binding CriarUsuarioCommand}"
+                                                 Nome="{Binding Nome ,Mode=TwoWay}"
+                                                 Telefone="{Binding Telefone ,Mode=TwoWay}"
+                                                 Senha="{Binding Senha , Mode=TwoWay}"
+                                                 Email="{Binding Email ,Mode=TwoWay}"/>
 
             </VerticalStackLayout>
             
             
         </Border>
+
+        <ActivityIndicator
+            Color="#6F4E37"
+            IsRunning="{Binding IsBuzy}"
+            VerticalOptions="Center"
+            Grid.RowSpan="2"/>
+        <Alerta:AlertaMensage 
+            Show="{Binding MostrarAlertaErro , Mode=TwoWay}"
+            Mensagem="{Binding MensagemErro}"
+            Margin="20"
+            VerticalOptions="Start"/>
     </Grid>
 </ContentPage>
