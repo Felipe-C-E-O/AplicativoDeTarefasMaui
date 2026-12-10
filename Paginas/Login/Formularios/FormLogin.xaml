@@ -1,5 +1,6 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             x:Name="this"
              x:Class="AplicativoDeTarefas.Paginas.Login.Formularios.FormLogin">
     
     <VerticalStackLayout>
@@ -16,7 +17,7 @@
                 Margin="0,0,0,35"
                 Stroke="#6F4E37">
             <Entry Placeholder="Digite seu Email"
-                   TextTransform="Uppercase"
+                   Text="{Binding Email,Source={Reference this},Mode=TwoWay}"
                    PlaceholderColor="#6F4E37"
                    TextColor="#6F4E37"/>
         </Border>
@@ -28,11 +29,14 @@
                 Margin="0,0,0,35"
                 Stroke="#6F4E37">
             <Entry Placeholder="Digite sua senha"
+                   Text="{Binding Senha,Source={Reference this},Mode=TwoWay}"
+                   IsPassword="True"
                    PlaceholderColor="#6F4E37"
                    TextColor="#6F4E37"/>
         </Border>
 
         <Button Text="Entrar"
+                Command="{Binding Command,Source={Reference this }}"
                 Background="#6F4E37"/>
     </VerticalStackLayout>
     

@@ -64,7 +64,7 @@
                 <Grid ColumnDefinitions="*,*"
                       ColumnSpacing="20"
                       Margin="0,0,0,30">
-                    <Button Text="Entrar"
+                    <Button Text="Login"
                             Background="#306F4E37"
                             Command="{Binding AvancarParaEntrarCommand}">
                         <Button.Triggers>
@@ -88,7 +88,10 @@
                         </Button.Triggers>
                     </Button>
                 </Grid>
-                <Formulario:FormLogin Show="{Binding IsEntrar}"/>
+                <Formulario:FormLogin Show="{Binding IsEntrar}"
+                                      Email="{Binding Email ,Mode=TwoWay}"
+                                      Senha="{Binding Senha,Mode=TwoWay}"
+                                      Command="{Binding LoginCommand}"/>
                 <Formulario:FormRegistrarUsuario Show="{Binding IsRegistrar}"/>
 
             </VerticalStackLayout>

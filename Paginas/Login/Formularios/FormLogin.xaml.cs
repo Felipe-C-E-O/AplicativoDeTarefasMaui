@@ -1,10 +1,29 @@
 using System.Runtime.CompilerServices;
+using System.Windows.Input;
 
 namespace AplicativoDeTarefas.Paginas.Login.Formularios;
 
 public partial class FormLogin : ContentView
 {
-	public static readonly BindableProperty ShowProperty = BindableProperty.Create(nameof(Show), typeof(bool), typeof(FormLogin), propertyChanging: ShowChenged);
+    public static readonly BindableProperty SenhaProperty = BindableProperty.Create(nameof(Senha), typeof(string), typeof(FormLogin));
+    public string Senha
+    {
+        get => (string)GetValue(SenhaProperty);
+        set => SetValue(SenhaProperty, value);
+    }
+    public static readonly BindableProperty EmailProperty = BindableProperty.Create(nameof(Email), typeof(string), typeof(FormLogin));
+	public string Email
+	{
+		get => (string)GetValue(EmailProperty);
+		set => SetValue(EmailProperty, value);
+	}
+    public static readonly BindableProperty CommandProperty = BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(FormLogin));
+    public ICommand Command
+    {
+        get => (ICommand)GetValue(CommandProperty);
+        set => SetValue(CommandProperty, value);
+    }
+    public static readonly BindableProperty ShowProperty = BindableProperty.Create(nameof(Show), typeof(bool), typeof(FormLogin), propertyChanging: ShowChenged);
 	public bool Show
 	{
 		get => (bool)GetValue(ShowProperty);

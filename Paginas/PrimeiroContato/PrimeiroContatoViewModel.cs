@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using AplicativoDeTarefas.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace AplicativoDeTarefas.Paginas.PrimeiroContato
@@ -12,8 +13,19 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
     public partial class PrimeiroContatoViewModel : ObservableObject
     {
         [ObservableProperty]
+        private string email;
+
+        [ObservableProperty]
+        private string senha;
+
+        [ObservableProperty]
         private EtapaPrimeiroContato etapaAtual;
 
+        private readonly IUsuarioService _usuarioService;
+        public PrimeiroContatoViewModel(IUsuarioService usuarioService)
+        {
+            _usuarioService = usuarioService;
+        }
 
         public bool IsBoasVindas => EtapaAtual == EtapaPrimeiroContato.BoasVindas;
         public bool IsEntrar => EtapaAtual == EtapaPrimeiroContato.Entrar;
@@ -36,6 +48,15 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
         private void EtapaRegistrar()
         {
             EtapaAtual = EtapaPrimeiroContato.Registrar;
+        }
+
+        [RelayCommand]
+        private async Task Login()
+        {
+            if(await _usuarioService.Login(Email,Senha))
+            {
+                await Shell.Current.DisplayAlertAsync("Deu certo", "Login Feito", "OK");
+            }
         }
     }
 }
