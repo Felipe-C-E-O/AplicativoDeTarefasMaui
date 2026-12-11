@@ -1,6 +1,7 @@
 ﻿
 
 using AplicativoDeTarefas.Models;
+using AplicativoDeTarefas.Session;
 using System.Net;
 using System.Net.Http.Json;
 
@@ -9,9 +10,11 @@ namespace AplicativoDeTarefas.Services
     public class UsuarioService : IUsuarioService
     {
         private readonly HttpClient _httpCliente;
-        public UsuarioService ( HttpClient httpCliente)
+        private readonly ISessionService _sessionService;
+        public UsuarioService ( HttpClient httpCliente , ISessionService sessionService)
         {
             _httpCliente = httpCliente;
+            _sessionService = sessionService;
         }
 
         public async Task<bool> Login(string email, string senha)
@@ -20,6 +23,17 @@ namespace AplicativoDeTarefas.Services
             var senhaEscapado = Uri.EscapeDataString(senha.Trim());
           
                 var resposta = await _httpCliente.GetAsync($"Usuario/Login?email={emailescapado}&senha={senhaEscapado}");
+            var usuarioResposta = await resposta.Content.ReadFromJsonAsync<UsuarioSessao>();
+            if (usuarioResposta != null)
+            {
+                var usuario = new UsuarioSessao
+                {
+                    Id = usuarioResposta.Id,
+                    Email = usuarioResposta.Email,
+                    Nome = usuarioResposta.Nome
+                };
+                await _sessionService.SalvarSessaoAsync(usuario);
+            }
                 return true;
         }
         public async Task CriarUsuario(CriarUsuarioDto usuario)

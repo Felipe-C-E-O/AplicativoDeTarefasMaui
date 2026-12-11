@@ -2,6 +2,7 @@
 using AplicativoDeTarefas.Models;
 using AplicativoDeTarefas.Paginas.Principal;
 using AplicativoDeTarefas.Services;
+using AplicativoDeTarefas.Session;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -39,11 +40,14 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
         private bool mostrarAlertaErro;
 
         private readonly IUsuarioService _usuarioService;
+
+        private readonly ISessionService _sessionService;
         #endregion
 
-        public PrimeiroContatoViewModel(IUsuarioService usuarioService)
+        public PrimeiroContatoViewModel(IUsuarioService usuarioService , ISessionService sessionService)
         {
             _usuarioService = usuarioService;
+            _sessionService = sessionService;
         }
 
         public bool IsBoasVindas => EtapaAtual == EtapaPrimeiroContato.BoasVindas;
@@ -82,12 +86,18 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
                     throw new Exception("Por favor Digite o Email e a Senha !!");
 
                 if (await _usuarioService.Login(Email, Senha))
+                {
                     await Shell.Current.GoToAsync($"//{nameof(PrincipalPage)}");
+                }
+                   
 
             }catch(ApiException ex)
             {
-                MostrarAlertaErro = true;
-                MensagemErro = $"{ex.Message}";
+               
+                    MostrarAlertaErro = true;
+                    MensagemErro = $"{ex.Message}";
+                
+                
             }
             catch(Exception ex)
             {
@@ -112,6 +122,8 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
             IsBuzy = true;
             try
             {
+                if (!ValidarCamposRegistrar())
+                    throw new Exception("Por favor Preencha todos os Campos!!");
                 var usuario = new CriarUsuarioDto
                 {
                      Nome = Nome,
@@ -123,12 +135,13 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
             }
             catch (Exception ex)
             {
-                await Shell.Current.DisplayAlertAsync("Erro", $"Servidor Offine \n{ex.Message}", "OK");
+                MostrarAlertaErro = true;
+                MensagemErro = $"{ex.Message}";
             }
             finally
             {
                 IsBuzy = false;
-                LimparCampos();
+                
             }
         }
 
@@ -148,7 +161,20 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
             if (string.IsNullOrWhiteSpace(Senha) || string.IsNullOrEmpty(Email))
                 return false;
             return true;
+        }
 
+        private bool ValidarCamposRegistrar()
+        {
+            if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrEmpty(Email))
+                return false;
+            if (string.IsNullOrWhiteSpace(Senha) || string.IsNullOrEmpty(Email))
+                return false;
+            if (string.IsNullOrWhiteSpace(Nome) || string.IsNullOrEmpty(Nome))
+                return false;
+            if (string.IsNullOrWhiteSpace(Senha) || string.IsNullOrEmpty(Senha))
+                return false;
+
+            return true;
         }
 
         //Desenvolver Tela Princiapal

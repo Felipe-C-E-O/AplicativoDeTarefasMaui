@@ -6,12 +6,17 @@
     xmlns:local="clr-namespace:AplicativoDeTarefas"
     xmlns:PrimeiroContato="clr-namespace:AplicativoDeTarefas.Paginas.PrimeiroContato"
     xmlns:Principal="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
+    xmlns:Loading="clr-namespace:AplicativoDeTarefas.Paginas.Loading"
     Title="AplicativoDeTarefas">
+
+    <ShellContent
+        Route="Loading"
+        ContentTemplate="{DataTemplate Loading:LoadingPage}"/>
 
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate PrimeiroContato:PrimeiroContatoPage}"
-        Route="MainPage" />
+        Route="Login" />
     <ShellContent
         Title="Principal"
         Shell.NavBarIsVisible="False"
