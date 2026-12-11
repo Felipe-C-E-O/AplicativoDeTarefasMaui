@@ -1,10 +1,121 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AplicativoDeTarefas.Paginas.Principal.PrincipalPage"
-             Title="PrincipalPage">
-    <Grid>
-        <Label Text="Ola"
-               HorizontalOptions="Center"
-               VerticalOptions="Center"/>
-    </Grid>
+             Shell.NavBarIsVisible="True"
+             Shell.TitleColor="White"
+             Shell.BackgroundColor="{StaticResource CorTema}"
+             Title="Home">
+    <ScrollView>
+        <Grid RowDefinitions="90,200,30,*"
+              RowSpacing="20"
+              Padding="20">
+            <!-- Apresentação -->
+            <Grid ColumnDefinitions="0.7*,0.3*">
+            
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center">
+                    <Label Text="Oi felipe 😍😍"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+                    <Label Text="Voçê está pronto pra hoje?"/>
+                </VerticalStackLayout>
+            
+                <Border HeightRequest="90"
+                        HorizontalOptions="Center"
+                        StrokeShape="RoundRectangle 45"
+                        WidthRequest="90"
+                        Grid.Column="1"
+                        Background="{StaticResource CorTema}">
+                
+                </Border>
+            
+            </Grid>
+
+            <!-- Borda de resumo de Atividade -->
+            <Border HeightRequest="200"
+                    StrokeShape="RoundRectangle 40"
+                    Grid.Row="1"
+                    Background="{StaticResource CorTema}">
+                <Grid Padding="20"
+                      RowDefinitions="auto,auto,*">
+                
+                    <Image Source="cafe.png"
+                           Grid.RowSpan="3"
+                           Opacity="0.6"
+                           Margin="80"
+                           HorizontalOptions="Start"
+                           WidthRequest="40"
+                           HeightRequest="40"/>
+                    <Image Source="cafe.png"
+                           Grid.RowSpan="3"
+                           Opacity="0.6"
+                           HorizontalOptions="End"
+                           Margin="80,60,60,0"
+                           WidthRequest="40"
+                           HeightRequest="40"/>
+                    <Image Source="folhadecafe.png"
+                           Grid.RowSpan="3"
+                           Opacity="0.6"
+                           VerticalOptions="End"
+                           HeightRequest="40"
+                           WidthRequest="40"/>
+                    <Image Source="folhadecafe.png"
+                           Grid.RowSpan="3"
+                           Opacity="0.6"
+                           HorizontalOptions="Start"
+                           Margin="0,0,90,90"
+                           HeightRequest="40"
+                           WidthRequest="40"/>
+
+                    <Image Source="folhadecafe.png"
+                           Grid.RowSpan="3"
+                           Opacity="0.6"
+                           VerticalOptions="Start"
+                           Margin="0,0,90,90"
+                           HeightRequest="40"
+                           WidthRequest="40"/>
+                    <Image Source="xicaracafe.png"
+                           Margin="0,0,0,90"
+                           Grid.RowSpan="3"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center"
+                           HeightRequest="80"
+                           WidthRequest="80"/>
+                
+                    <!-- Contaudo do Border -->
+                    <Label Text="Atividades Para Hoje"
+                           TextColor="White"
+                           FontSize="20"/>
+                    <Label Text="4 / 6 Tarefas"
+                           Margin="10"
+                           TextColor="White"
+                           FontSize="16"
+                           Grid.Row="1"/>
+                    <VerticalStackLayout Grid.Row="2">
+                        <BoxView HeightRequest="20"
+                                 CornerRadius="15"/>
+                        <Label Text="Disciplina Hoje, Sucesso amanhã"
+                               Margin="20"
+                               FontSize="15"
+                               TextColor="White"/>
+                    </VerticalStackLayout>
+                
+                </Grid>
+            </Border>
+            <Grid ColumnDefinitions="*,*"
+                  Grid.Row="2">
+                <Label Text="Tarefas Recentes"
+                       FontAttributes="Bold"/>
+                <Label Text="Ver mais"
+                       HorizontalOptions="End"
+                       Grid.Column="1"/>
+            </Grid>
+        
+            <Grid Background="{StaticResource CorTema}"
+                        Grid.Row="3">
+               
+            </Grid>
+            
+        </Grid>
+    </ScrollView>
 </ContentPage>

@@ -6,7 +6,14 @@
     xmlns:local="clr-namespace:AplicativoDeTarefas"
     xmlns:PrimeiroContato="clr-namespace:AplicativoDeTarefas.Paginas.PrimeiroContato"
     xmlns:Principal="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
+    xmlns:Tarefas="clr-namespace:AplicativoDeTarefas.Paginas.Tarefas"
+    xmlns:Analise="clr-namespace:AplicativoDeTarefas.Paginas.Analise"
+    xmlns:Config="clr-namespace:AplicativoDeTarefas.Paginas.Config"
     xmlns:Loading="clr-namespace:AplicativoDeTarefas.Paginas.Loading"
+    Shell.TabBarUnselectedColor="DarkGray"
+    Shell.TabBarForegroundColor="White"
+    Shell.TabBarTitleColor="White"
+    Shell.TabBarBackgroundColor="{StaticResource CorTema}"
     Title="AplicativoDeTarefas">
 
     <ShellContent
@@ -17,9 +24,38 @@
         Title="Home"
         ContentTemplate="{DataTemplate PrimeiroContato:PrimeiroContatoPage}"
         Route="Login" />
-    <ShellContent
-        Title="Principal"
-        Shell.NavBarIsVisible="False"
-        ContentTemplate="{DataTemplate Principal:PrincipalPage}"
-        Route="PrincipalPage"/>
+    
+
+    <TabBar>
+        <ShellContent
+            Title="Principal"
+            Icon="principal.png"
+            Shell.TabBarIsVisible="True"
+            ContentTemplate="{DataTemplate Principal:PrincipalPage}"
+            Route="PrincipalPage"/>
+        
+        <Tab Title="Tarefas"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="True"
+             Route="TarefasPage"
+             Icon="tarefas.png">
+            <ShellContent ContentTemplate="{DataTemplate Tarefas:TarefasPage}"/>
+        </Tab>
+        
+        <Tab Title="Analise"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="True"
+             Route="AnalisePage"
+             Icon="analise.png">
+            <ShellContent ContentTemplate="{DataTemplate Analise:AnalisePage}"/>
+        </Tab>
+        
+        <Tab Title="Config"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="True"
+             Route="ConfigPage"
+             Icon="config.png">
+            <ShellContent ContentTemplate="{DataTemplate Config:ConfigPage}"/>
+        </Tab>
+    </TabBar>
 </Shell>

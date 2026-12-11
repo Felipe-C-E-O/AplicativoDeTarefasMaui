@@ -8,6 +8,9 @@ using AplicativoDeTarefas.HttpTratamento;
 using AplicativoDeTarefas.Paginas.Principal;
 using AplicativoDeTarefas.Session;
 using AplicativoDeTarefas.Paginas.Loading;
+using AplicativoDeTarefas.Paginas.Tarefas;
+using AplicativoDeTarefas.Paginas.Analise;
+using AplicativoDeTarefas.Paginas.Config;
 
 namespace AplicativoDeTarefas
 {
@@ -30,7 +33,7 @@ namespace AplicativoDeTarefas
             // SessionService
             builder.Services.AddSingleton<ISessionService, SessionService>();
             // Httpservice
-            var apiBaseUrl = new Uri("http://10.208.239.190:5050/");
+            var apiBaseUrl = new Uri("http://192.168.1.101:5050/");
             builder.Services.AddTransient<TratamentoErroHttpHandler>();
             builder.Services.AddHttpClient<IUsuarioService, UsuarioService>(client =>
             {
@@ -45,8 +48,12 @@ namespace AplicativoDeTarefas
             builder.Services.AddTransient<PrincipalPage>();
 
             builder.Services.AddTransient<LoadingPage>();
+
+            builder.Services.AddTransient<TarefasPage>();
+            builder.Services.AddTransient<AnalisePage>();
+            builder.Services.AddTransient<ConfigPage>();
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

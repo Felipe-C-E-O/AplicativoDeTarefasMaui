@@ -57,7 +57,7 @@ namespace AplicativoDeTarefas.HttpTratamento
             }
             catch(HttpRequestException ex)
             {
-                throw new ApiException("Não foi possivel conectar ao servidor. Verifique sua rede", null, ex);
+                throw new ApiException("Verifique sua rede", null, ex);
             }
             catch (Exception ex)
             {

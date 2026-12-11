@@ -1,5 +1,8 @@
-﻿using AplicativoDeTarefas.Paginas.Login;
+﻿using AplicativoDeTarefas.Paginas.Analise;
+using AplicativoDeTarefas.Paginas.Config;
+using AplicativoDeTarefas.Paginas.Login;
 using AplicativoDeTarefas.Paginas.Principal;
+using AplicativoDeTarefas.Paginas.Tarefas;
 
 namespace AplicativoDeTarefas
 {
@@ -9,6 +12,9 @@ namespace AplicativoDeTarefas
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(PrincipalPage), typeof(PrincipalPage));
+            Routing.RegisterRoute(nameof(TarefasPage), typeof(TarefasPage));
+            Routing.RegisterRoute(nameof(AnalisePage), typeof(AnalisePage));
+            Routing.RegisterRoute(nameof(ConfigPage), typeof(ConfigPage));
         }
     }
 }
