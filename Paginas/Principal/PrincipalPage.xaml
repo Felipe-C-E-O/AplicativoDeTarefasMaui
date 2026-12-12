@@ -4,7 +4,15 @@
              Shell.NavBarIsVisible="True"
              Shell.TitleColor="White"
              Shell.BackgroundColor="{StaticResource CorTema}"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:TarefaCard="clr-namespace:AplicativoDeTarefas.Componentes.CardItens"
              Title="Home">
+    
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="{StaticResource CorTema}"
+                                StatusBarStyle="LightContent"/>
+    </ContentPage.Behaviors>
+    
     <ScrollView>
         <Grid RowDefinitions="90,200,30,*"
               RowSpacing="20"
@@ -79,6 +87,7 @@
                            Grid.RowSpan="3"
                            HorizontalOptions="End"
                            VerticalOptions="Center"
+                           Aspect="AspectFit"
                            HeightRequest="80"
                            WidthRequest="80"/>
                 
@@ -102,6 +111,8 @@
                 
                 </Grid>
             </Border>
+            
+            <!-- Tarefas Recentes -->
             <Grid ColumnDefinitions="*,*"
                   Grid.Row="2">
                 <Label Text="Tarefas Recentes"
@@ -110,10 +121,14 @@
                        HorizontalOptions="End"
                        Grid.Column="1"/>
             </Grid>
-        
-            <Grid Background="{StaticResource CorTema}"
-                        Grid.Row="3">
-               
+            <!-- Tarefas Recentes --> 
+            <Grid Grid.Row="3">
+                <TarefaCard:TarefaCard
+                    Titulo="Teste"
+                    Descricao="Teste"
+                    Status="Concluida"
+                    StatusText="Teste"
+                    Imagem="fundo.jpg"/>
             </Grid>
             
         </Grid>

@@ -1,10 +1,64 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
+             x:Name="this"
              x:Class="AplicativoDeTarefas.Componentes.CardItens.TarefaCard">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    
+    <Border HeightRequest="120"
+            Padding="10"
+            StrokeShape="RoundRectangle 15"
+            BackgroundColor="White">
+        
+        <Border.Behaviors>
+            <toolkit:TouchBehavior
+                                   PressedScale="0.97"
+                                   PressedOpacity="0.9"
+                                   PressedAnimationDuration="120"
+                                   DefaultAnimationDuration="150"/>
+        </Border.Behaviors>
+        <Grid RowDefinitions="*,auto"
+              ColumnDefinitions="auto,*"
+              ColumnSpacing="20">
+            <Image Source="fundo.jpg"
+                   HeightRequest="80"
+                   WidthRequest="80"/>
+            <VerticalStackLayout Grid.Column="1">
+                <Label Text="{Binding Titulo,Source={x:Reference this}}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Start"/>
+                <Label Text="{Binding Descricao,Source={x:Reference this}}"
+                       HorizontalOptions="Start"
+                       FontSize="15"/>
+            </VerticalStackLayout>
+            <Border Margin="20,0,20,0"
+                    Padding="5"
+                    StrokeShape="RoundRectangle 20"
+                    HeightRequest="30"
+                    Grid.ColumnSpan="2"
+                    Grid.Row="1">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border"
+                                 Binding="{Binding Status,Source={x:Reference this}}"
+                                 Value="{x:Static Models:Status.Pendente}">
+                        <Setter Property="BackgroundColor" Value="Orange"/>
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border"
+                                 Binding="{Binding Status,Source={x:Reference this}}"
+                                 Value="{x:Static Models:Status.Cancelada}">
+                        <Setter Property="BackgroundColor" Value="Red"/>
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border"
+                                 Binding="{Binding Status,Source={x:Reference this}}"
+                                 Value="{x:Static Models:Status.Concluida}">
+                        <Setter Property="BackgroundColor" Value="Green"/>
+                    </DataTrigger>
+                </Border.Triggers>
+                <Label Text="{Binding StatusText,Source={x:Reference this}}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Border>
+        </Grid>
+    </Border>
 </ContentView>
