@@ -13,8 +13,8 @@
         <Border.Behaviors>
             <toolkit:TouchBehavior
                                    PressedScale="0.97"
-                                   PressedOpacity="0.9"
-                                   PressedAnimationDuration="120"
+                                   PressedOpacity="0.7"
+                                   PressedAnimationDuration="250"
                                    DefaultAnimationDuration="150"/>
         </Border.Behaviors>
         <Grid RowDefinitions="*,auto"

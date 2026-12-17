@@ -6,6 +6,8 @@
              Shell.BackgroundColor="{StaticResource CorTema}"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:TarefaCard="clr-namespace:AplicativoDeTarefas.Componentes.CardItens"
+             xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
+             x:DataType="ViewModel:PrincipalPageViewModel"
              Title="Home">
     
     <ContentPage.Behaviors>
@@ -14,18 +16,19 @@
     </ContentPage.Behaviors>
     
     <ScrollView>
-        <Grid RowDefinitions="90,200,30,*"
+        <Grid RowDefinitions="90,210,30,*"
               RowSpacing="20"
               Padding="20">
+            
             <!-- Apresentação -->
             <Grid ColumnDefinitions="0.7*,0.3*">
             
                 <VerticalStackLayout VerticalOptions="Center"
                                      HorizontalOptions="Center">
-                    <Label Text="Oi felipe 😍😍"
+                    <Label Text="{Binding NomeUsuarioLogado,StringFormat=' Oi {0} &#10;Tudo bom? 😍😍'}"
                            FontSize="20"
                            FontAttributes="Bold"/>
-                    <Label Text="Voçê está pronto pra hoje?"/>
+                    <Label Text="Voçê está pronto(a) pra hoje?"/>
                 </VerticalStackLayout>
             
                 <Border HeightRequest="90"
@@ -82,28 +85,23 @@
                            Margin="0,0,90,90"
                            HeightRequest="40"
                            WidthRequest="40"/>
-                    <Image Source="xicaracafe.png"
-                           Margin="0,0,0,90"
-                           Grid.RowSpan="3"
-                           HorizontalOptions="End"
-                           VerticalOptions="Center"
-                           Aspect="AspectFit"
-                           HeightRequest="80"
-                           WidthRequest="80"/>
+                  
                 
                     <!-- Contaudo do Border -->
                     <Label Text="Atividades Para Hoje"
                            TextColor="White"
                            FontSize="20"/>
                     <Label Text="4 / 6 Tarefas"
+                           x:Name="QtdTarefas"
                            Margin="10"
                            TextColor="White"
                            FontSize="16"
                            Grid.Row="1"/>
                     <VerticalStackLayout Grid.Row="2">
-                        <BoxView HeightRequest="20"
-                                 CornerRadius="15"/>
-                        <Label Text="Disciplina Hoje, Sucesso amanhã"
+                        <ProgressBar Progress="0"
+                                     x:Name="BarraDeProgresso"
+                                     ProgressColor="Gray"/>
+                        <Label Text="Disciplina Hoje &#10; Sucesso amanhã"
                                Margin="20"
                                FontSize="15"
                                TextColor="White"/>
@@ -119,7 +117,12 @@
                        FontAttributes="Bold"/>
                 <Label Text="Ver mais"
                        HorizontalOptions="End"
-                       Grid.Column="1"/>
+                       Grid.Column="1">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToListaTarefasCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                
             </Grid>
             <!-- Tarefas Recentes --> 
             <Grid Grid.Row="3">
@@ -130,7 +133,20 @@
                     StatusText="Teste"
                     Imagem="fundo.jpg"/>
             </Grid>
-            
+            <ImageButton Source="adicionar.png"
+                         Command="{Binding GoToNovaTarefaCommand}"
+                         Grid.RowSpan="4"
+                         Margin="20"
+                         HeightRequest="60"
+                         WidthRequest="60"
+                         HorizontalOptions="End"
+                         VerticalOptions="End">
+                <ImageButton.Behaviors>
+                    <toolkit:TouchBehavior PressedAnimationDuration="400"
+                                           PressedScale="0.95"
+                                           PressedOpacity="0.6"/>
+                </ImageButton.Behaviors>
+            </ImageButton>
         </Grid>
     </ScrollView>
 </ContentPage>
