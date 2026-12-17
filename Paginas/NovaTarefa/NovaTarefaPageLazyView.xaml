@@ -1,10 +1,78 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AplicativoDeTarefas.Paginas.NovaTarefa.NovaTarefaPageLazyView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <ScrollView Padding="15">
+        <VerticalStackLayout
+            Spacing="20">
+            <!-- Tarefa -->
+            <Border StrokeThickness="1"
+                VerticalOptions="Start"
+                StrokeShape="RoundRectangle 20"
+                Padding="20"
+                Stroke="Gray">
+                <VerticalStackLayout>
+                    <Label Text="Tarefa"
+                       FontAttributes="Bold"
+                       FontSize="Title"/>
+                    <Label Text="Titulo"/>
+                    <Border StrokeShape="RoundRectangle 15">
+                        <Entry Placeholder="Titilo"/>
+                    </Border>
+                    <Label Text="Descrição"/>
+                    <Border StrokeShape="RoundRectangle 15">
+                        <Entry Placeholder="Descrição"/>
+                    </Border>
+                    <Label Text="Prioridade"/>
+                    <Grid ColumnDefinitions="*,*,*">
+                        <Button Text="Alta"
+                           Background="Red"
+                           CornerRadius="15"/>
+                        <Button Text="Média"
+                            Grid.Column="1"
+                           Background="Orange"
+                           CornerRadius="15"/>
+                        <Button Text="Baixa"
+                            Grid.Column="2"
+                            Background="Blue"
+                            CornerRadius="15"/>
+                    </Grid>
+                    <Label Text="Data limite"/>
+                    <Border StrokeShape="RoundRectangle 15"
+                        Padding="10,0,10,0">
+                        <DatePicker />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+            <!-- Participante -->
+            <Border Stroke="Gray"
+                Padding="20"
+                StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout>
+                    <Label Text="Participantes"
+                       FontAttributes="Bold"
+                       FontSize="Title"/>
+                    <Border StrokeShape="RoundRectangle 15"
+                            Padding="10">
+                        <Grid ColumnDefinitions="auto,*"
+                              ColumnSpacing="0">
+                            <Border HeightRequest="60"
+                                    StrokeShape="RoundRectangle 30"
+                                    IsVisible="True"
+                                    WidthRequest="60">
+                                
+                            </Border>
+                            <Label Text="Clique para Selecionar"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Grid.Column="1"/>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Adicionar Participante"
+                    BackgroundColor="{StaticResource CorTema}"
+                    TextColor="White"
+                    Margin="60,10,60,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentView>

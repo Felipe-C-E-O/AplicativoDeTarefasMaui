@@ -6,4 +6,12 @@ public partial class NovaTarefaPage : ContentPage
 	{
 		InitializeComponent();
 	}
+    protected override async void OnNavigatedTo(NavigatedToEventArgs args)
+    {
+        base.OnNavigatedTo(args);
+        Active.IsRunning = true;
+        await LazyView.LoadViewAsync();
+        Active.IsRunning = false;
+
+    }
 }
