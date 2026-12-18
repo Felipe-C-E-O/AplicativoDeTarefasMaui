@@ -1,5 +1,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.NovaTarefa"
+             x:DataType="ViewModel:NovaTarefaPageViewModel"
              x:Class="AplicativoDeTarefas.Paginas.NovaTarefa.NovaTarefaPageLazyView">
     <ScrollView Padding="15">
         <VerticalStackLayout
@@ -53,6 +55,9 @@
                        FontSize="Title"/>
                     <Border StrokeShape="RoundRectangle 15"
                             Padding="10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding AdicionarParticipanteCommand}"/>
+                        </Border.GestureRecognizers>
                         <Grid ColumnDefinitions="auto,*"
                               ColumnSpacing="0">
                             <Border HeightRequest="60"

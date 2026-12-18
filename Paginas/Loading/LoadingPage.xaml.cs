@@ -13,6 +13,7 @@ public partial class LoadingPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        await Task.Delay(1000);
 
         bool logado = await _sessionService.RestaurarSessaoAsync();
 

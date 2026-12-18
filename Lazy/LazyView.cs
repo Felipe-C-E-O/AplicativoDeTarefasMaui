@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows.Input;
+using Xamarin.Google.Crypto.Tink.Signature;
 
 namespace AplicativoDeTarefas.Lazy
 {
     public class LazyView : ContentView
     {
+        
         public static readonly BindableProperty TipoDaViewCustomizadaProperty = BindableProperty.Create(nameof(TipoViewCustomizada), typeof(Type), typeof(LazyView));
         public Type TipoViewCustomizada
         {

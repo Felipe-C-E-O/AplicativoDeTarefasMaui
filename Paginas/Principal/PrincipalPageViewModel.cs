@@ -6,7 +6,7 @@ using AplicativoDeTarefas.Paginas.Tarefas;
 using AplicativoDeTarefas.Session;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Kotlin.Properties;
+
 
 namespace AplicativoDeTarefas.Paginas.Principal
 {

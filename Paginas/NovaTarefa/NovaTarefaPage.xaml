@@ -1,15 +1,26 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AplicativoDeTarefas.Paginas.NovaTarefa.NovaTarefaPage"
+             xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.NovaTarefa"
              xmlns:LazyView="clr-namespace:AplicativoDeTarefas.Lazy"
              xmlns:View="clr-namespace:AplicativoDeTarefas.Paginas.NovaTarefa"
+             xmlns:PopUp="clr-namespace:AplicativoDeTarefas.PopUp"
+             Shell.BackgroundColor="{StaticResource CorTema}"
+             Shell.ForegroundColor="White"
+             Shell.TitleColor="White"
+             x:DataType="ViewModel:NovaTarefaPageViewModel"
              Title="Nova Tarefa">
     <Grid>
         <ActivityIndicator x:Name="Active"
                            Color="{StaticResource CorTema}"
                            VerticalOptions="Center"/>
+
         <LazyView:LazyView
+            IsVisible="True"
             x:Name="LazyView"
             TipoViewCustomizada="{x:Type View:NovaTarefaPageLazyView}"/>
+        
+        <PopUp:UsuariosPopUp Visivel="{Binding MostrarPopUpUsuarios}"
+                             FecharPopUp="{Binding AdicionarParticipanteCommand}"/>
     </Grid>
 </ContentPage>

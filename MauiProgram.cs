@@ -11,6 +11,7 @@ using AplicativoDeTarefas.Paginas.Loading;
 using AplicativoDeTarefas.Paginas.Tarefas;
 using AplicativoDeTarefas.Paginas.Analise;
 using AplicativoDeTarefas.Paginas.Config;
+using AplicativoDeTarefas.Paginas.NovaTarefa;
 
 namespace AplicativoDeTarefas
 {
@@ -55,6 +56,9 @@ namespace AplicativoDeTarefas
             builder.Services.AddTransient<AnalisePage>();
 
             builder.Services.AddTransient<ConfigPage>();
+
+            builder.Services.AddTransient<NovaTarefaPage>();
+            builder.Services.AddTransient<NovaTarefaPageViewModel>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

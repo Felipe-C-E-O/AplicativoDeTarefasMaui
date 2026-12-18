@@ -1,0 +1,59 @@
+<ContentView  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+              x:Name="this"
+             x:Class="AplicativoDeTarefas.PopUp.UsuariosPopUp">
+    
+    <Grid Background="#90000000"
+          Margin="0"
+          ColumnDefinitions="*"
+          RowDefinitions="*">
+        <Border StrokeShape="RoundRectangle 30"
+                Margin="20"
+                Padding="10"
+                Background="White">
+            <Grid RowDefinitions="auto,*">
+                <ImageButton Source="fechar.png"
+                             Command="{Binding FecharPopUp,Source={x:Reference this}}"
+                             HeightRequest="40"
+                             WidthRequest="40"
+                             HorizontalOptions="End"
+                             VerticalOptions="Start"/>
+                <SearchBar Placeholder="Digite o nome do usuario"/>
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                        <Border HeightRequest="90">
+
+                        </Border>
+                    </VerticalStackLayout>
+                </ScrollView>
+                
+            </Grid>
+        </Border>
+    </Grid>
+        
+</ContentView>
