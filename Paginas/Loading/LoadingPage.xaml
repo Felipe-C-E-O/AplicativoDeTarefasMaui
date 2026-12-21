@@ -12,6 +12,7 @@
                VerticalOptions="Center"
                HorizontalOptions="Center"/>
         <Image Source="carregando.gif"
+               x:Name="carregando"
                HeightRequest="80"
                WidthRequest="80"
                IsAnimationPlaying="True"

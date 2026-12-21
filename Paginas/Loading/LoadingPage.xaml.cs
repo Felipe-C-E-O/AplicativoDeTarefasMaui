@@ -4,7 +4,7 @@ namespace AplicativoDeTarefas.Paginas.Loading;
 
 public partial class LoadingPage : ContentPage
 {
-    private ISessionService _sessionService;
+    private readonly ISessionService _sessionService;
 	public LoadingPage(ISessionService sessionService)
 	{
 		InitializeComponent();
@@ -15,15 +15,25 @@ public partial class LoadingPage : ContentPage
         base.OnAppearing();
         await Task.Delay(1000);
 
+       
         bool logado = await _sessionService.RestaurarSessaoAsync();
 
-        if(logado)
+        carregando.IsAnimationPlaying = false;
+
+        if (logado)
         {
+            
             await Shell.Current.GoToAsync("///PrincipalPage");
         }
         else
         {
-            await Shell.Current.GoToAsync("///Login");
+            carregando.IsAnimationPlaying = false;
+          
         }
+    }
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        carregando.IsAnimationPlaying = false;
     }
 }

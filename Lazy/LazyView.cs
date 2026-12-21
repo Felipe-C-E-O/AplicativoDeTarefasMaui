@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows.Input;
-using Xamarin.Google.Crypto.Tink.Signature;
+﻿
 
 namespace AplicativoDeTarefas.Lazy
 {
@@ -20,7 +16,7 @@ namespace AplicativoDeTarefas.Lazy
 
         public async Task LoadViewAsync()
         {
-            await Task.Delay(450);
+            //await Task.Delay(450);
             if (IsLoaded || TipoViewCustomizada == null)
                 return;
 

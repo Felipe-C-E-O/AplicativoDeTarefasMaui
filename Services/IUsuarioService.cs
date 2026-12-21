@@ -9,5 +9,6 @@ namespace AplicativoDeTarefas.Services
     {
         Task<bool> Login(string email, string senha);
         Task CriarUsuario(CriarUsuarioDto usuario);
+        Task<List<UsuarioModel>> ObterTodosUsuarios();
     }
 }

@@ -1,7 +1,11 @@
 <ContentView  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-              x:Name="this"
+             xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.NovaTarefa"
+             x:Name="this"
+             xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
+             Visivel="{Binding MostrarPopUpUsuarios,Mode=TwoWay}"
+              x:DataType="ViewModel:NovaTarefaPageViewModel"
              x:Class="AplicativoDeTarefas.PopUp.UsuariosPopUp">
     
     <Grid Background="#90000000"
@@ -12,46 +16,37 @@
                 Margin="20"
                 Padding="10"
                 Background="White">
-            <Grid RowDefinitions="auto,*">
+            <Grid RowDefinitions="auto,*"
+                  RowSpacing="10">
                 <ImageButton Source="fechar.png"
-                             Command="{Binding FecharPopUp,Source={x:Reference this}}"
+                             Clicked="ImageButton_Clicked"
                              HeightRequest="40"
                              WidthRequest="40"
                              HorizontalOptions="End"
                              VerticalOptions="Start"/>
-                <SearchBar Placeholder="Digite o nome do usuario"/>
-                <ScrollView Grid.Row="1">
-                    <VerticalStackLayout>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                        <Border HeightRequest="90">
-
-                        </Border>
-                    </VerticalStackLayout>
-                </ScrollView>
                 
+                <SearchBar Placeholder="Digite o nome do usuario"
+                           HorizontalOptions="Start"
+                           WidthRequest="300"/>
+                
+                <CollectionView Grid.Row="1"
+                                x:Name="CVUsuarios"
+                                SelectionMode="Single"
+                                SelectionChangedCommand="{Binding SalvarParticipanteCommand}"
+                                SelectionChangedCommandParameter="{Binding SelectedItem,Source={x:Reference CVUsuarios}}"
+                                ItemsSource="{Binding ListaDeUsuarios}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="Models:UsuarioModel">
+                            <Border>
+                                <Grid ColumnDefinitions="*,*">
+                                    <Label Text="{Binding Nome}"/>
+                                    <Label Text="{Binding Email}"
+                                           Grid.Column="1"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
             </Grid>
         </Border>
     </Grid>

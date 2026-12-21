@@ -40,5 +40,11 @@ namespace AplicativoDeTarefas.Services
         {
             var resposta = await _httpCliente.PostAsJsonAsync("Usuario/Criar", usuario);
         }
+        public async Task<List<UsuarioModel>> ObterTodosUsuarios()
+        {
+            var usuarios = await _httpCliente.GetFromJsonAsync<List<UsuarioModel>>("Usuario/BuscarTodos");
+            return usuarios;
+        }
+
     }
 }

@@ -9,6 +9,7 @@
              Shell.ForegroundColor="White"
              Shell.TitleColor="White"
              x:DataType="ViewModel:NovaTarefaPageViewModel"
+             Shell.TabBarIsVisible="False"
              Title="Nova Tarefa">
     <Grid>
         <ActivityIndicator x:Name="Active"
@@ -20,7 +21,10 @@
             x:Name="LazyView"
             TipoViewCustomizada="{x:Type View:NovaTarefaPageLazyView}"/>
         
-        <PopUp:UsuariosPopUp Visivel="{Binding MostrarPopUpUsuarios}"
-                             FecharPopUp="{Binding AdicionarParticipanteCommand}"/>
+        <LazyView:LazyView
+            IsVisible="{Binding MostrarPopUpUsuarios}"
+            x:Name="PopUpUusario"
+            TipoViewCustomizada="{x:Type PopUp:UsuariosPopUp}"/>
+       
     </Grid>
 </ContentPage>

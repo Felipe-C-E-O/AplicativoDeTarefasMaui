@@ -30,7 +30,6 @@
         <ShellContent
             Title="Principal"
             Icon="principal.png"
-            Shell.TabBarIsVisible="True"
             ContentTemplate="{DataTemplate Principal:PrincipalPage}"
             Route="PrincipalPage"/>
         

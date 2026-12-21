@@ -1,6 +1,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.NovaTarefa"
+             xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
              x:DataType="ViewModel:NovaTarefaPageViewModel"
              x:Class="AplicativoDeTarefas.Paginas.NovaTarefa.NovaTarefaPageLazyView">
     <ScrollView Padding="15">
@@ -25,18 +26,50 @@
                         <Entry Placeholder="Descrição"/>
                     </Border>
                     <Label Text="Prioridade"/>
-                    <Grid ColumnDefinitions="*,*,*">
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10"
+                          Padding="10">
                         <Button Text="Alta"
-                           Background="Red"
-                           CornerRadius="15"/>
+                                Command="{Binding DefinirPrioridadeCommand}"
+                                CommandParameter="Alta"
+                               Background="Red"
+                               CornerRadius="15">
+                            <Button.Triggers>
+                                <DataTrigger Binding="{Binding PrioridadeAlta}"
+                                             TargetType="Button"
+                                             Value="false">
+                                    <Setter Property="Opacity" Value="0.4"/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
                         <Button Text="Média"
-                            Grid.Column="1"
-                           Background="Orange"
-                           CornerRadius="15"/>
+                                Command="{Binding DefinirPrioridadeCommand}"
+                                CommandParameter="Media"
+                                Grid.Column="1"
+                               Background="Orange"
+                               CornerRadius="15">
+                            <Button.Triggers>
+                            <DataTrigger Binding="{Binding PrioridadeMedia}"
+                                             TargetType="Button"
+                                             Value="false">
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
                         <Button Text="Baixa"
-                            Grid.Column="2"
-                            Background="Blue"
-                            CornerRadius="15"/>
+                                Command="{Binding DefinirPrioridadeCommand}"
+                                CommandParameter="Baixa"
+                                Grid.Column="2"
+                                Background="Blue"
+                                CornerRadius="15">
+                            <Button.Triggers>
+                            <DataTrigger Binding="{Binding PrioridadeBaixa}"
+                                             TargetType="Button"
+                                             Value="false">
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
                     </Grid>
                     <Label Text="Data limite"/>
                     <Border StrokeShape="RoundRectangle 15"
@@ -53,28 +86,23 @@
                     <Label Text="Participantes"
                        FontAttributes="Bold"
                        FontSize="Title"/>
-                    <Border StrokeShape="RoundRectangle 15"
-                            Padding="10">
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding AdicionarParticipanteCommand}"/>
-                        </Border.GestureRecognizers>
-                        <Grid ColumnDefinitions="auto,*"
-                              ColumnSpacing="0">
-                            <Border HeightRequest="60"
-                                    StrokeShape="RoundRectangle 30"
-                                    IsVisible="True"
-                                    WidthRequest="60">
-                                
-                            </Border>
-                            <Label Text="Clique para Selecionar"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"
-                                   Grid.Column="1"/>
-                        </Grid>
-                    </Border>
+                    <CollectionView ItemsSource="{Binding ListaDeUsuariosSelecionados,Mode=TwoWay}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="Models:UsuarioModel">
+                                <Border>
+                                    <Grid ColumnDefinitions="auto,*">
+                                        <Label Text="{Binding Nome}"/>
+                                        <Label Text="{Binding Email}"
+                                               Grid.Column="1"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </VerticalStackLayout>
             </Border>
             <Button Text="Adicionar Participante"
+                    Command="{Binding AdicionarParticipanteCommand}"
                     BackgroundColor="{StaticResource CorTema}"
                     TextColor="White"
                     Margin="60,10,60,0"/>

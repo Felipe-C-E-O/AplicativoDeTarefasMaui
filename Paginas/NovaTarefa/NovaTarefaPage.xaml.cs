@@ -9,12 +9,20 @@ public partial class NovaTarefaPage : ContentPage
         _viewModel = viewModel;
         BindingContext = viewModel;
 	}
+    protected async override void OnAppearing()
+    {
+        base.OnAppearing();
+        Active.IsRunning = true;
+        await Task.Delay(500);
+        await PopUpUusario.LoadViewAsync();
+        await LazyView.LoadViewAsync();
+        _= _viewModel.CarregarUsuarios();
+        Active.IsRunning = false;
+    }
     protected override async void OnNavigatedTo(NavigatedToEventArgs args)
     {
         base.OnNavigatedTo(args);
-        Active.IsRunning = true;
-        await LazyView.LoadViewAsync();
-        Active.IsRunning = false;
+        
 
     }
 

@@ -26,7 +26,7 @@ public partial class UsuariosPopUp : ContentView
 	}
 
   
-	public async Task MostrarAsync()
+	private async Task MostrarAsync()
 	{
         await Task.Delay(120);
         await Task.WhenAll(
@@ -40,8 +40,22 @@ public partial class UsuariosPopUp : ContentView
 	{
 		if(bindable is UsuariosPopUp popup)
 		{
-			await popup.MostrarAsync();
+			if((bool)newValue == true)
+			{
+                await popup.MostrarAsync();
+            }
+			
+			
 		}
 	}
 
+    private async void ImageButton_Clicked(object sender, EventArgs e)
+    {
+		Visivel = false;
+        await Task.Delay(120);
+        await Task.WhenAll(
+                this.TranslateToAsync(0, 600, 300, Easing.CubicInOut),
+                this.FadeToAsync(0, 250, Easing.CubicInOut)
+            );
+    }
 }
