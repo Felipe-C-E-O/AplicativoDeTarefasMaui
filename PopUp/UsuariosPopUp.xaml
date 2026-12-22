@@ -13,8 +13,9 @@
           Margin="0"
           ColumnDefinitions="*"
           RowDefinitions="*">
-        <Border StrokeShape="RoundRectangle 30"
-                Margin="20"
+        <Border StrokeShape="RoundRectangle 30,30,0,0"
+                StrokeThickness="0"
+                Margin="0,120,0,0"
                 Padding="10"
                 Background="White">
             <Grid RowDefinitions="auto,*"

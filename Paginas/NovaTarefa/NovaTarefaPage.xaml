@@ -5,6 +5,7 @@
              xmlns:LazyView="clr-namespace:AplicativoDeTarefas.Lazy"
              xmlns:View="clr-namespace:AplicativoDeTarefas.Paginas.NovaTarefa"
              xmlns:PopUp="clr-namespace:AplicativoDeTarefas.PopUp"
+             xmlns:Componetes="clr-namespace:AplicativoDeTarefas.Componentes.Alertas"
              Shell.BackgroundColor="{StaticResource CorTema}"
              Shell.ForegroundColor="White"
              Shell.TitleColor="White"
@@ -25,6 +26,11 @@
             IsVisible="{Binding MostrarPopUpUsuarios}"
             x:Name="PopUpUusario"
             TipoViewCustomizada="{x:Type PopUp:UsuariosPopUp}"/>
-       
+        <Componetes:AlertaMensage
+            Mensagem="{Binding MensagemErro}"
+            VerticalOptions="Start"
+            Margin="20"
+            Show="{Binding MostrarAlertaErro,Mode=TwoWay}"/>
+
     </Grid>
 </ContentPage>

@@ -55,7 +55,7 @@
                         <Setter Property="BackgroundColor" Value="Green"/>
                     </DataTrigger>
                 </Border.Triggers>
-                <Label Text="{Binding StatusText,Source={x:Reference this}}"
+                <Label Text="{Binding Status,Source={x:Reference this}}"
                        HorizontalOptions="Center"
                        VerticalOptions="Center"/>
             </Border>

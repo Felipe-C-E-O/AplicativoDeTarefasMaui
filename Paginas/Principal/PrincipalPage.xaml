@@ -7,6 +7,8 @@
              Shell.BackgroundColor="{StaticResource CorTema}"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:TarefaCard="clr-namespace:AplicativoDeTarefas.Componentes.CardItens"
+             xmlns:Alerta="clr-namespace:AplicativoDeTarefas.Componentes.Alertas"
+             xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
              xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
              x:DataType="ViewModel:PrincipalPageViewModel"
              Shell.TabBarIsVisible="True"
@@ -16,139 +18,155 @@
         <toolkit:StatusBarBehavior StatusBarColor="{StaticResource CorTema}"
                                 StatusBarStyle="LightContent"/>
     </ContentPage.Behaviors>
-    
-    <ScrollView>
-        <Grid RowDefinitions="90,210,30,*"
-              RowSpacing="20"
-              Padding="20">
+    <Grid>
+        <ScrollView>
+            <Grid RowDefinitions="90,210,30,*"
+                  RowSpacing="20"
+                  Padding="20">
             
-            <!-- Apresentação -->
-            <Grid ColumnDefinitions="0.7*,0.3*">
+                <!-- Apresentação -->
+                <Grid ColumnDefinitions="0.7*,0.3*">
             
-                <VerticalStackLayout VerticalOptions="Center"
-                                     HorizontalOptions="Center">
-                    <Label Text="{Binding NomeUsuarioLogado,StringFormat=' Oi {0} &#10;Tudo bom? 😍😍'}"
-                           FontSize="20"
-                           FontAttributes="Bold"/>
-                    <Label Text="Voçê está pronto(a) pra hoje?"/>
-                </VerticalStackLayout>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         HorizontalOptions="Center">
+                        <Label Text="{Binding NomeUsuarioLogado,StringFormat=' Oi {0} &#10;Tudo bom? 😍😍'}"
+                               FontSize="20"
+                               FontAttributes="Bold"/>
+                        <Label Text="Voçê está pronto(a) pra hoje?"/>
+                    </VerticalStackLayout>
             
-                <Border HeightRequest="90"
-                        HorizontalOptions="Center"
-                        StrokeShape="RoundRectangle 45"
-                        WidthRequest="90"
-                        Grid.Column="1"
+                    <Border HeightRequest="90"
+                            HorizontalOptions="Center"
+                            StrokeShape="RoundRectangle 45"
+                            WidthRequest="90"
+                            Grid.Column="1"
+                            Background="{StaticResource CorTema}">
+                
+                    </Border>
+            
+                </Grid>
+
+                <!-- Borda de resumo de Atividade -->
+                <Border HeightRequest="200"
+                        StrokeShape="RoundRectangle 40"
+                        Grid.Row="1"
                         Background="{StaticResource CorTema}">
+                    <Grid Padding="20"
+                          RowDefinitions="auto,auto,*">
                 
-                </Border>
-            
-            </Grid>
+                        <Image Source="cafe.png"
+                               Grid.RowSpan="3"
+                               Opacity="0.6"
+                               Margin="80"
+                               HorizontalOptions="Start"
+                               WidthRequest="40"
+                               HeightRequest="40"/>
+                        <Image Source="cafe.png"
+                               Grid.RowSpan="3"
+                               Opacity="0.6"
+                               HorizontalOptions="End"
+                               Margin="80,60,60,0"
+                               WidthRequest="40"
+                               HeightRequest="40"/>
+                        <Image Source="folhadecafe.png"
+                               Grid.RowSpan="3"
+                               Opacity="0.6"
+                               VerticalOptions="End"
+                               HeightRequest="40"
+                               WidthRequest="40"/>
+                        <Image Source="folhadecafe.png"
+                               Grid.RowSpan="3"
+                               Opacity="0.6"
+                               HorizontalOptions="Start"
+                               Margin="0,0,90,90"
+                               HeightRequest="40"
+                               WidthRequest="40"/>
 
-            <!-- Borda de resumo de Atividade -->
-            <Border HeightRequest="200"
-                    StrokeShape="RoundRectangle 40"
-                    Grid.Row="1"
-                    Background="{StaticResource CorTema}">
-                <Grid Padding="20"
-                      RowDefinitions="auto,auto,*">
-                
-                    <Image Source="cafe.png"
-                           Grid.RowSpan="3"
-                           Opacity="0.6"
-                           Margin="80"
-                           HorizontalOptions="Start"
-                           WidthRequest="40"
-                           HeightRequest="40"/>
-                    <Image Source="cafe.png"
-                           Grid.RowSpan="3"
-                           Opacity="0.6"
-                           HorizontalOptions="End"
-                           Margin="80,60,60,0"
-                           WidthRequest="40"
-                           HeightRequest="40"/>
-                    <Image Source="folhadecafe.png"
-                           Grid.RowSpan="3"
-                           Opacity="0.6"
-                           VerticalOptions="End"
-                           HeightRequest="40"
-                           WidthRequest="40"/>
-                    <Image Source="folhadecafe.png"
-                           Grid.RowSpan="3"
-                           Opacity="0.6"
-                           HorizontalOptions="Start"
-                           Margin="0,0,90,90"
-                           HeightRequest="40"
-                           WidthRequest="40"/>
-
-                    <Image Source="folhadecafe.png"
-                           Grid.RowSpan="3"
-                           Opacity="0.6"
-                           VerticalOptions="Start"
-                           Margin="0,0,90,90"
-                           HeightRequest="40"
-                           WidthRequest="40"/>
+                        <Image Source="folhadecafe.png"
+                               Grid.RowSpan="3"
+                               Opacity="0.6"
+                               VerticalOptions="Start"
+                               Margin="0,0,90,90"
+                               HeightRequest="40"
+                               WidthRequest="40"/>
                   
                 
-                    <!-- Contaudo do Border -->
-                    <Label Text="Atividades Para Hoje"
-                           TextColor="White"
-                           FontSize="20"/>
-                    <Label Text="4 / 6 Tarefas"
-                           x:Name="QtdTarefas"
-                           Margin="10"
-                           TextColor="White"
-                           FontSize="16"
-                           Grid.Row="1"/>
-                    <VerticalStackLayout Grid.Row="2">
-                        <ProgressBar Progress="0"
-                                     x:Name="BarraDeProgresso"
-                                     ProgressColor="Gray"/>
-                        <Label Text="Disciplina Hoje &#10; Sucesso amanhã"
-                               Margin="20"
-                               FontSize="15"
-                               TextColor="White"/>
+                        <!-- Contaudo do Border -->
+                        <Label Text="Atividades Para Hoje"
+                               TextColor="White"
+                               FontSize="20"/>
+                        <Label Text="4 / 6 Tarefas"
+                               x:Name="QtdTarefas"
+                               Margin="10"
+                               TextColor="White"
+                               FontSize="16"
+                               Grid.Row="1"/>
+                        <VerticalStackLayout Grid.Row="2">
+                            <ProgressBar Progress="0"
+                                         x:Name="BarraDeProgresso"
+                                         ProgressColor="Gray"/>
+                            <Label Text="Disciplina Hoje &#10; Sucesso amanhã"
+                                   Margin="20"
+                                   FontSize="15"
+                                   TextColor="White"/>
+                        </VerticalStackLayout>
+                
+                    </Grid>
+                </Border>
+            
+                <!-- Tarefas Recentes -->
+                <Grid ColumnDefinitions="*,*"
+                      Grid.Row="2">
+                    <Label Text="Tarefas Recentes"
+                           FontAttributes="Bold"/>
+                    <Label Text="Ver mais"
+                           HorizontalOptions="End"
+                           Grid.Column="1">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToListaTarefasCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                
+                </Grid>
+                <!-- Tarefas Recentes --> 
+                <Grid Grid.Row="3">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding ListaDeTarefas}"
+                                         Padding="10"
+                                         Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="Models:TarefaDto">
+                                <TarefaCard:TarefaCard
+                                            Titulo="{Binding Titulo}"
+                                            Descricao="{Binding Descricao}"
+                                            Status="{Binding Status}"
+                                            Imagem="fundo.jpg"/>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
                 
                 </Grid>
-            </Border>
-            
-            <!-- Tarefas Recentes -->
-            <Grid ColumnDefinitions="*,*"
-                  Grid.Row="2">
-                <Label Text="Tarefas Recentes"
-                       FontAttributes="Bold"/>
-                <Label Text="Ver mais"
-                       HorizontalOptions="End"
-                       Grid.Column="1">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding GoToListaTarefasCommand}"/>
-                    </Label.GestureRecognizers>
-                </Label>
                 
+                <Alerta:AlertaMensage 
+                    VerticalOptions="Start"
+                    Margin="20"
+                    Show="{Binding MostrarAlertaErro,Mode=TwoWay}"
+                    TipoDeAlerta="Sucesso"
+                    Mensagem="{Binding MensagemErro,Mode=TwoWay}"/>
             </Grid>
-            <!-- Tarefas Recentes --> 
-            <Grid Grid.Row="3">
-                <TarefaCard:TarefaCard
-                    Titulo="Teste"
-                    Descricao="Teste"
-                    Status="Concluida"
-                    StatusText="Teste"
-                    Imagem="fundo.jpg"/>
-            </Grid>
-            <ImageButton Source="adicionar.png"
-                         Command="{Binding GoToNovaTarefaCommand}"
-                         Grid.RowSpan="4"
-                         Margin="20"
-                         HeightRequest="60"
-                         WidthRequest="60"
-                         HorizontalOptions="End"
-                         VerticalOptions="End">
-                <ImageButton.Behaviors>
-                    <toolkit:TouchBehavior PressedAnimationDuration="400"
-                                           PressedScale="0.95"
-                                           PressedOpacity="0.6"/>
-                </ImageButton.Behaviors>
-            </ImageButton>
-        </Grid>
-    </ScrollView>
+        </ScrollView>
+        <ImageButton Source="adicionar.png"
+             Command="{Binding GoToNovaTarefaCommand}"
+             Grid.RowSpan="4"
+             Margin="20"
+             HeightRequest="60"
+             WidthRequest="60"
+             HorizontalOptions="End"
+             VerticalOptions="End">
+            <ImageButton.Behaviors>
+                <toolkit:TouchBehavior PressedAnimationDuration="400"
+                               PressedScale="0.95"
+                               PressedOpacity="0.6"/>
+            </ImageButton.Behaviors>
+        </ImageButton>
+    </Grid>
 </ContentPage>

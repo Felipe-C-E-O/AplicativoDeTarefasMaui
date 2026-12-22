@@ -31,15 +31,23 @@ namespace AplicativoDeTarefas
                     fonts.AddFont("Poppins-Regular.ttf", "PoppinsRegular");
                     fonts.AddFont("Poppins-ExtraBold.ttf", "PoppinsExtraBold");
                 });
+            // Api Endereço
+            var apiBaseUrl = new Uri("http://192.168.1.101:5050/");
             // SessionService
             builder.Services.AddSingleton<ISessionService, SessionService>();
+            builder.Services.AddHttpClient<ITarefaService, TarefaService>(client =>
+            {
+                client.BaseAddress = apiBaseUrl;
+                client.Timeout = TimeSpan.FromSeconds(10);
+            })
+                .AddHttpMessageHandler<TratamentoErroHttpHandler>();
             // Httpservice
-            var apiBaseUrl = new Uri("http://10.208.239.190:5050/");
+            
             builder.Services.AddTransient<TratamentoErroHttpHandler>();
             builder.Services.AddHttpClient<IUsuarioService, UsuarioService>(client =>
             {
                 client.BaseAddress = apiBaseUrl;
-                client.Timeout = TimeSpan.FromSeconds(30);
+                client.Timeout = TimeSpan.FromSeconds(10);
             })
                 .AddHttpMessageHandler<TratamentoErroHttpHandler>();
 

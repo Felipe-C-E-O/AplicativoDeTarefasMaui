@@ -15,17 +15,22 @@
                 Padding="20"
                 Stroke="Gray">
                 <VerticalStackLayout>
+                    <!-- Titulo -->
                     <Label Text="Tarefa"
                        FontAttributes="Bold"
                        FontSize="Title"/>
                     <Label Text="Titulo"/>
                     <Border StrokeShape="RoundRectangle 15">
-                        <Entry Placeholder="Titilo"/>
+                        <Entry Placeholder="Titilo"
+                               Text="{Binding Titulo}"/>
                     </Border>
+                    <!--Descrição-->
                     <Label Text="Descrição"/>
                     <Border StrokeShape="RoundRectangle 15">
-                        <Entry Placeholder="Descrição"/>
+                        <Entry Placeholder="Descrição"
+                               Text="{Binding Descricao}"/>
                     </Border>
+                    <!-- Prioridade da tarefa -->
                     <Label Text="Prioridade"/>
                     <Grid ColumnDefinitions="*,*,*"
                           ColumnSpacing="10"
@@ -72,10 +77,11 @@
                             </Button.Triggers>
                         </Button>
                     </Grid>
+                    <!-- Data Limite -->
                     <Label Text="Data limite"/>
                     <Border StrokeShape="RoundRectangle 15"
                         Padding="10,0,10,0">
-                        <DatePicker />
+                        <DatePicker  Date="{Binding DataLimite}"/>
                     </Border>
                 </VerticalStackLayout>
             </Border>
@@ -130,6 +136,7 @@
                     Background="White"
                     Margin="60,10,60,0"/>
             <Button Text="Salvar"
+                    Command="{Binding SalvarTarefaCommand}"
                     HeightRequest="60"
                     Margin="20"
                     Background="{StaticResource CorTema}"/>

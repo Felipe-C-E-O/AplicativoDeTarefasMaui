@@ -1,6 +1,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Name="this"
+             xmlns:local="clr-namespace:AplicativoDeTarefas.Componentes.Alertas"
              x:Class="AplicativoDeTarefas.Componentes.Alertas.AlertaMensage">
     
     <Grid>
@@ -8,7 +9,14 @@
                 Stroke="Transparent"
                 Background="#e02130"
                 StrokeShape="RoundRectangle 20">
-            <Grid VerticalOptions="Center"
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding TipoDeAlerta,Source={x:Reference this}}"
+                             Value="{x:Static local:AlertaMensage+TipoAlerta.Sucesso}">
+                    <Setter Property="Background" Value="Green"/>
+                </DataTrigger>
+            </Border.Triggers>
+        <Grid VerticalOptions="Center"
                   HorizontalOptions="Center">
                 <Label Text="{Binding Mensagem,Source={Reference this}}"
                        TextColor="White"/>

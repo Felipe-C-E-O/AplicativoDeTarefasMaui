@@ -4,13 +4,25 @@ namespace AplicativoDeTarefas.Componentes.Alertas;
 
 public partial class AlertaMensage : ContentView
 {
+    public enum TipoAlerta
+    {
+        Erro,
+        Sucesso
+    }
+    public static readonly BindableProperty TipoDeAlertaProperty = BindableProperty.Create(nameof(TipoDeAlerta), typeof(TipoAlerta), typeof(AlertaMensage));
+    public TipoAlerta TipoDeAlerta
+    {
+        get => (TipoAlerta)GetValue(TipoDeAlertaProperty);
+        set => SetValue(TipoDeAlertaProperty, value);
+    }
+
     public static readonly BindableProperty MensagemProperty = BindableProperty.Create(nameof(Mensagem), typeof(string), typeof(AlertaMensage));
     public string Mensagem
     {
         get => (string)GetValue(MensagemProperty);
         set => SetValue(MensagemProperty, value);
     }
-    public static readonly BindableProperty ShowProperty = BindableProperty.Create(nameof(Show), typeof(bool), typeof(AlertaMensage), propertyChanging: ShowChenged);
+    public static readonly BindableProperty ShowProperty = BindableProperty.Create(nameof(Show), typeof(bool), typeof(AlertaMensage),defaultValue : false, propertyChanged: ShowChenged ,defaultBindingMode : BindingMode.TwoWay);
     public bool Show
     {
         get => (bool)GetValue(ShowProperty);
@@ -39,14 +51,14 @@ public partial class AlertaMensage : ContentView
     private async Task ShowAsync()
     {
         this.IsVisible = true;
-
+        
         await Task.Delay(120);
         await Task.WhenAll(
 
             this.FadeToAsync(1, 250, Easing.CubicInOut),
             this.TranslateToAsync(0, 0, 250, Easing.CubicInOut)
             );
-        await Task.Delay(2000);
+        await Task.Delay(4000);
         await CloseAsync();
     }
     private async Task CloseAsync()
@@ -56,6 +68,7 @@ public partial class AlertaMensage : ContentView
             this.TranslateToAsync(0, 30, 250, Easing.CubicInOut)
             );
         this.IsVisible = false;
+        Mensagem = "";
         Show = false;
     }
 }

@@ -9,6 +9,8 @@ namespace AplicativoDeTarefas.Paginas.NovaTarefa
 {
     public partial class NovaTarefaPageViewModel : ObservableObject
     {
+        [ObservableProperty]
+        private ObservableCollection<UsuarioModel> listaDeUsuarios = new();
         #region Propriedades de Controles
         [ObservableProperty]
         private bool mostrarPopUpUsuarios;
@@ -19,24 +21,42 @@ namespace AplicativoDeTarefas.Paginas.NovaTarefa
         [ObservableProperty]
         private bool prioridadeBaixa = true;
         #endregion
-        private string titulo;
-        private string descricao;
-        private Prioridade prioridade;
 
+        #region Proprieades da Tarefa
         [ObservableProperty]
-        private ObservableCollection<UsuarioModel> listaDeUsuarios = new();
+        private string titulo;
+        [ObservableProperty]
+        private string descricao;
+        [ObservableProperty]
+        private Prioridade prioridade = Prioridade.Baixa;
+        [ObservableProperty]
+        private Status status;
+        [ObservableProperty]
+        private DateTime dataLimite = DateTime.Now;
+
+
+        
         [ObservableProperty]
         private ObservableCollection<UsuarioModel> listaDeUsuariosSelecionados = new();
+        #endregion
 
+        #region Propriedades de Controle Alerta
+        [ObservableProperty]
+        private string mensagemErro;
+        [ObservableProperty]
+        private bool mostrarAlertaErro;
+        #endregion
         private readonly IUsuarioService _usuarioService;
         private readonly ISessionService _IsessionService;
+        private readonly ITarefaService _tarefaService;
 
         // Adcionar Lista de Usuarios Selecionados
         // Com opção de Remover usuario selecionado
-        public NovaTarefaPageViewModel(IUsuarioService usuarioService , ISessionService sessionService)
+        public NovaTarefaPageViewModel(IUsuarioService usuarioService , ISessionService sessionService,ITarefaService tarefaService)
         {
             _usuarioService = usuarioService;
             _IsessionService = sessionService;
+            _tarefaService = tarefaService;
         }
 
         public async Task CarregarUsuarios()
@@ -58,7 +78,8 @@ namespace AplicativoDeTarefas.Paginas.NovaTarefa
                 }
             }catch(Exception ex)
             {
-                await Shell.Current.DisplayAlertAsync("Erro","Erro ao buscar dados","OK");
+                MensagemErro = $"Erro ao buscar Dados {ex.Message}";
+                MostrarAlertaErro = true;
             }
             finally
             {
@@ -113,23 +134,54 @@ namespace AplicativoDeTarefas.Paginas.NovaTarefa
             switch (prioridade)
             {
                 case "Alta":
+                    Prioridade = Prioridade.Alta;
                     PrioridadeAlta = true;
                     break;
                 case "Media":
+                    Prioridade = Prioridade.Media;
                     PrioridadeMedia = true;
                     break;
                 case "Baixa":
+                    Prioridade = Prioridade.Baixa;
                     PrioridadeBaixa = true;
                     break;
                 default:
+                    Prioridade = Prioridade.Baixa;
                     PrioridadeBaixa = true;
                     break;
 
             }
         }
+        [RelayCommand]
         public async Task SalvarTarefa()
         {
+            var tarefa = new TarefaDto
+            {
+                Titulo = Titulo,
+                Descricao = Descricao,
+                Prioridade = Prioridade,
+                Status = Status,
+                DataLimite = DataLimite,
+                CriadorId = _IsessionService.UsuarioAtual.Id,
+                UsuariosIds = ListaDeUsuariosSelecionados.Select(usuarioSelecionado => usuarioSelecionado.Id).ToList()
+            };
+            try
+            {
+                await _tarefaService.CriarTarefa(tarefa);
+                await Shell.Current.GoToAsync("..", new Dictionary<string, object>
+                {
+                    ["MensagemErro"] = "Tarefa salva com Sucesso!",
+                    ["MostrarAlertaErro"] = true
+                });
 
+            }
+            catch (Exception ex)
+            {
+                MensagemErro = ex.Message;
+                MostrarAlertaErro = true;
+            }
+
+            
         }
         private void ZerarSelecaoDePrioridades()
         {

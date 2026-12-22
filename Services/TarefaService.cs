@@ -1,10 +1,54 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+
+using AplicativoDeTarefas.Models;
+using AplicativoDeTarefas.Session;
+using System.Net.Http.Json;
 
 namespace AplicativoDeTarefas.Services
 {
-    internal class TarefaService
+    public class TarefaService : ITarefaService
     {
+        private readonly HttpClient _httpCliente;
+        private readonly ISessionService _sessionService;
+        public TarefaService(HttpClient httpClient,ISessionService sessionService)
+        {
+            _httpCliente = httpClient;
+            _sessionService = sessionService;
+        }
+        public Task<TarefaDto> BuscarPorId(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<List<TarefaDto>> BuscarPorStatus(Status status)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<List<TarefaDto>> BuscarTarefasUsuarioLogado(int id)
+        {
+            var tarefas = await _httpCliente.GetFromJsonAsync<List<TarefaDto>>($"Tarefa/BuscarPorUsuarioLogado5/{id}");
+            return tarefas;
+        }
+
+        public async Task CriarTarefa(TarefaDto tarefa)
+        {
+            if (tarefa == null)
+                return;
+            var resposta = _httpCliente.PostAsJsonAsync("Tarefa/Criar", tarefa);
+           
+        }
+
+        public Task DeletarTarefa(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<TarefaDto> EditarTarefa(TarefaDto tarefaDto)
+        {
+            throw new NotImplementedException();
+        }
+
+      
     }
 }
