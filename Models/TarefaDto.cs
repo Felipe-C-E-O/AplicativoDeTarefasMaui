@@ -13,4 +13,11 @@ namespace AplicativoDeTarefas.Models
         Cancelada,
         Concluida
     }
+    public enum Prioridade
+    {
+        Alta,
+        Media,
+        Baixa
+
+    }
 }

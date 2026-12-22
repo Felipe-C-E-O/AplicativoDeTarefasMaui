@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.Maui.Controls.Handlers.Items;
 using Microsoft.Maui.Handlers;
 
 namespace AplicativoDeTarefas.Handlers
@@ -17,7 +18,7 @@ namespace AplicativoDeTarefas.Handlers
                          Android.Graphics.Color.Transparent);
 #endif
              });
-
+           
             return builder;
         }
     }

@@ -27,7 +27,7 @@ public partial class LoadingPage : ContentPage
         }
         else
         {
-            carregando.IsAnimationPlaying = false;
+            await Shell.Current.GoToAsync("///Login");
           
         }
     }

@@ -34,7 +34,7 @@ namespace AplicativoDeTarefas
             // SessionService
             builder.Services.AddSingleton<ISessionService, SessionService>();
             // Httpservice
-            var apiBaseUrl = new Uri("http://192.168.1.101:5050/");
+            var apiBaseUrl = new Uri("http://10.208.239.190:5050/");
             builder.Services.AddTransient<TratamentoErroHttpHandler>();
             builder.Services.AddHttpClient<IUsuarioService, UsuarioService>(client =>
             {

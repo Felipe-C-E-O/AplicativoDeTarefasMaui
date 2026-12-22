@@ -51,11 +51,12 @@ public partial class UsuariosPopUp : ContentView
 
     private async void ImageButton_Clicked(object sender, EventArgs e)
     {
-		Visivel = false;
+		
         await Task.Delay(120);
         await Task.WhenAll(
                 this.TranslateToAsync(0, 600, 300, Easing.CubicInOut),
                 this.FadeToAsync(0, 250, Easing.CubicInOut)
             );
+        Visivel = false;
     }
 }

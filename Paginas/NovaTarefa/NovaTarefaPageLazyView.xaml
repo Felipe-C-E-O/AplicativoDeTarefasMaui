@@ -3,6 +3,7 @@
              xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.NovaTarefa"
              xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
              x:DataType="ViewModel:NovaTarefaPageViewModel"
+             x:Name="this"
              x:Class="AplicativoDeTarefas.Paginas.NovaTarefa.NovaTarefaPageLazyView">
     <ScrollView Padding="15">
         <VerticalStackLayout
@@ -87,13 +88,33 @@
                        FontAttributes="Bold"
                        FontSize="Title"/>
                     <CollectionView ItemsSource="{Binding ListaDeUsuariosSelecionados,Mode=TwoWay}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical"
+                                               ItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="Models:UsuarioModel">
-                                <Border>
-                                    <Grid ColumnDefinitions="auto,*">
-                                        <Label Text="{Binding Nome}"/>
+                                <Border HeightRequest="60"
+                                        StrokeShape="RoundRectangle 15"
+                                        Padding="10">
+                                    <Grid ColumnDefinitions="auto,*,auto"
+                                          ColumnSpacing="20">
+                                        
+                                        <Label Text="{Binding Nome}"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="Center"/>
                                         <Label Text="{Binding Email}"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="Center"
                                                Grid.Column="1"/>
+                                        
+                                        <ImageButton Source="fechar.png"
+                                                     Command="{Binding BindingContext.RemoverParticipanteCommand,Source={x:Reference this}}"
+                                                     CommandParameter="{Binding .}"
+                                                     HeightRequest="30"
+                                                     WidthRequest="30"
+                                                     Grid.Column="2"
+                                                     HorizontalOptions="Center"/>
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -103,9 +124,15 @@
             </Border>
             <Button Text="Adicionar Participante"
                     Command="{Binding AdicionarParticipanteCommand}"
-                    BackgroundColor="{StaticResource CorTema}"
-                    TextColor="White"
+                    TextColor="{StaticResource CorTema}"
+                    BorderColor="{StaticResource CorTema}"
+                    BorderWidth="1"
+                    Background="White"
                     Margin="60,10,60,0"/>
+            <Button Text="Salvar"
+                    HeightRequest="60"
+                    Margin="20"
+                    Background="{StaticResource CorTema}"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentView>
