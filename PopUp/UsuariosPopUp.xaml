@@ -8,8 +8,8 @@
              Visivel="{Binding MostrarPopUpUsuarios,Mode=TwoWay}"
               x:DataType="ViewModel:NovaTarefaPageViewModel"
              x:Class="AplicativoDeTarefas.PopUp.UsuariosPopUp">
-    
-    <Grid Background="#90000000"
+
+    <Grid Background="#905c5858"
           Margin="0"
           ColumnDefinitions="*"
           RowDefinitions="*">

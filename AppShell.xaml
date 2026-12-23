@@ -34,24 +34,18 @@
             Route="PrincipalPage"/>
         
         <Tab Title="Tarefas"
-             Shell.NavBarIsVisible="False"
-             Shell.TabBarIsVisible="True"
              Route="TarefasPage"
              Icon="tarefas.png">
             <ShellContent ContentTemplate="{DataTemplate Tarefas:TarefasPage}"/>
         </Tab>
         
         <Tab Title="Analise"
-             Shell.NavBarIsVisible="False"
-             Shell.TabBarIsVisible="True"
              Route="AnalisePage"
              Icon="analise.png">
             <ShellContent ContentTemplate="{DataTemplate Analise:AnalisePage}"/>
         </Tab>
         
         <Tab Title="Config"
-             Shell.NavBarIsVisible="False"
-             Shell.TabBarIsVisible="True"
              Route="ConfigPage"
              Icon="config.png">
             <ShellContent ContentTemplate="{DataTemplate Config:ConfigPage}"/>

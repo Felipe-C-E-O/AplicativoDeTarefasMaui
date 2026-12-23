@@ -106,6 +106,9 @@
 	  <MauiXaml Update="Paginas\Principal\PrincipalPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Paginas\Principal\PrincipalPageLazyView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Paginas\Tarefas\TarefasPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

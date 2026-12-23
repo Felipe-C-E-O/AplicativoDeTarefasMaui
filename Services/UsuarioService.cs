@@ -30,7 +30,8 @@ namespace AplicativoDeTarefas.Services
                 {
                     Id = usuarioResposta.Id,
                     Email = usuarioResposta.Email,
-                    Nome = usuarioResposta.Nome
+                    Nome = usuarioResposta.Nome,
+                    Senha = usuarioResposta.Senha
                 };
                 await _sessionService.SalvarSessaoAsync(usuario);
             }

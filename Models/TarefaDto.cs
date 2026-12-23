@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace AplicativoDeTarefas.Models
 {
@@ -14,6 +15,8 @@ namespace AplicativoDeTarefas.Models
         public DateTime DataLimite { get; set; }
         public int CriadorId { get; set; }
         public List<int> UsuariosIds { get; set; } = new();
+        [JsonIgnore]
+        public string PrimeiraLetra => Titulo.Substring(0, 1);
     }
     public enum Status
     {

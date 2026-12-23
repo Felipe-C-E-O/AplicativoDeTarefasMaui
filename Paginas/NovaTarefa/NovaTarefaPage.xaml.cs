@@ -12,9 +12,11 @@ public partial class NovaTarefaPage : ContentPage
     protected async override void OnAppearing()
     {
         base.OnAppearing();
+        await Task.Delay(250);
         Active.IsRunning = true;
         await Task.Delay(500);
         await PopUpUusario.LoadViewAsync();
+        await Task.Delay(1000);
         await LazyView.LoadViewAsync();
         _= _viewModel.CarregarUsuarios();
         Active.IsRunning = false;

@@ -4,23 +4,28 @@ using AplicativoDeTarefas.Services;
 using AplicativoDeTarefas.Session;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using System.Collections.ObjectModel;
 
 
 namespace AplicativoDeTarefas.Paginas.Principal
 {
-    [QueryProperty(nameof(MensagemErro),"MensagemErro")]
-    [QueryProperty(nameof(MostrarAlertaErro),"MostrarAlertaErro")]
-    public partial class PrincipalPageViewModel : ObservableObject
+   
+    public partial class PrincipalPageViewModel : ObservableObject ,IRecipient<DtoMessage>
     {
-        // Task : Desenvolver a chamada api para buscar as 5 atividades recentes para colocar nos recentes
 
-        // propriedades de controle de Alerta
+        #region propriedades de controle de Alerta
         [ObservableProperty]
         private string mensagemErro;
         [ObservableProperty]
         private bool mostrarAlertaErro;
-
+        #endregion
+        [ObservableProperty]
+        private int totalDeTarefasPraHoje;
+        [ObservableProperty]
+        private int tarefasPraHojeConcludas;
+        [ObservableProperty]
+        private double progressAtual;
         [ObservableProperty]
         private ObservableCollection<TarefaDto> listaDeTarefas = new();
 
@@ -30,10 +35,17 @@ namespace AplicativoDeTarefas.Paginas.Principal
 
         [ObservableProperty]
         private string nomeUsuarioLogado;
+        
+        public string PrimeiraLetraUsuarioLogado
+        {
+            get => _sessionService.UsuarioAtual.Nome.Substring(0, 1);
+        }
+       
         public PrincipalPageViewModel(ISessionService sessionService,ITarefaService tarefaService)
         {
             _sessionService = sessionService;
             _tarefaService = tarefaService;
+            WeakReferenceMessenger.Default.RegisterAll(this);
         }
         [RelayCommand]
         public async Task GoToListaTarefas()
@@ -68,6 +80,13 @@ namespace AplicativoDeTarefas.Paginas.Principal
                 MostrarAlertaErro = true;
             }
            
+        }
+        public void Receive(DtoMessage mensagem)
+        {
+            if (string.IsNullOrWhiteSpace(mensagem.Mensagem))
+                return;
+            MensagemErro = mensagem.Mensagem;
+            MostrarAlertaErro = true;
         }
     }
 }

@@ -5,10 +5,13 @@ namespace AplicativoDeTarefas.Paginas.Loading;
 public partial class LoadingPage : ContentPage
 {
     private readonly ISessionService _sessionService;
-	public LoadingPage(ISessionService sessionService)
+    private readonly LoadingPageViewModel _viewMode;
+	public LoadingPage(ISessionService sessionService , LoadingPageViewModel viewModel)
 	{
 		InitializeComponent();
         _sessionService = sessionService;
+        _viewMode = viewModel;
+        BindingContext = viewModel;
 	}
     protected override async void OnAppearing()
     {
@@ -17,19 +20,42 @@ public partial class LoadingPage : ContentPage
 
        
         bool logado = await _sessionService.RestaurarSessaoAsync();
-
+        var usuarioValido = false;
+        try
+        {
+             usuarioValido = await _viewMode.UsuarioValido(_sessionService.UsuarioAtual.Email, _sessionService.UsuarioAtual.Senha);
+        }
+        catch
+        {
+            _sessionService.EncerrarSessao();
+            await Shell.Current.GoToAsync("///Login");
+        }
+        
+        await Task.Delay(1000);
         carregando.IsAnimationPlaying = false;
 
         if (logado)
         {
+            if(usuarioValido)
+            {
+                await Shell.Current.GoToAsync("///PrincipalPage");
+            }
+            else
+            {
+                _sessionService.EncerrarSessao();
+                await Shell.Current.GoToAsync("///Login");
+            }
+
             
-            await Shell.Current.GoToAsync("///PrincipalPage");
         }
         else
         {
             await Shell.Current.GoToAsync("///Login");
-          
         }
+        
+        
+          
+        
     }
     protected override void OnDisappearing()
     {

@@ -13,28 +13,18 @@ public partial class PrincipalPage : ContentPage
     protected override async void OnNavigatedTo(NavigatedToEventArgs args)
     {
         base.OnNavigatedTo(args);
+		Active.IsRunning = true;
+		await Task.Delay(500);
+		await Conteudo.LoadViewAsync();
         await _viewModel.CarregarInformacoesPrincipais();
         await CarregarProgresso();
+		Active.IsRunning = false;
 		
     }
 
 	public async Task CarregarProgresso()
 	{
-		_progssCts?.Cancel();
-		_progssCts = new CancellationTokenSource();
-		var token = _progssCts.Token;
-
-		BarraDeProgresso.Progress = 0;
-		QtdTarefas.Text = "Carregando ..";
-
-		try
-		{
-			await BarraDeProgresso.ProgressTo(0.6, 1000, Easing.CubicInOut).WaitAsync(token);
-			QtdTarefas.Text = "6/6 Concluidas";
-		}catch(OperationCanceledException)
-		{
-
-		}
+		
 	}
 
     protected override void OnDisappearing()

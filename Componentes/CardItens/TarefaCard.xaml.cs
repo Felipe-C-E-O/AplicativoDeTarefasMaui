@@ -16,23 +16,19 @@ public partial class TarefaCard : ContentView
         get => (string)GetValue(DescricaoProperty);
         set => SetValue(DescricaoProperty, value);
     }
-    public static readonly BindableProperty ImagemProperty = BindableProperty.Create(nameof(Imagem), typeof(ImageSource), typeof(TarefaCard));
-    public ImageSource Imagem
-    {
-        get => (ImageSource)GetValue(ImagemProperty);
-        set => SetValue(ImagemProperty, value);
-    }
+   
     public static readonly BindableProperty StatusProperty = BindableProperty.Create(nameof(Status), typeof(Status), typeof(TarefaCard));
     public Status Status 
     {
         get => (Status)GetValue(StatusProperty);
         set => SetValue(StatusProperty, value);
     }
-    public static readonly BindableProperty StatusTextProperty = BindableProperty.Create(nameof(StatusText), typeof(string), typeof(TarefaCard));
-    public string StatusText
+
+    public static readonly BindableProperty PrimeiraLetraProperty = BindableProperty.Create(nameof(PrimeiraLetra), typeof(string), typeof(TarefaCard));
+    public string PrimeiraLetra
     {
-        get => (string)GetValue(StatusTextProperty);
-        set => SetValue(StatusTextProperty, value);
+        get => (string)GetValue(PrimeiraLetraProperty);
+        set => SetValue(PrimeiraLetraProperty, value);
     }
 
     public TarefaCard()

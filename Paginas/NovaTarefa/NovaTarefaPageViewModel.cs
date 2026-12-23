@@ -3,6 +3,7 @@ using AplicativoDeTarefas.Services;
 using AplicativoDeTarefas.Session;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using System.Collections.ObjectModel;
 
 namespace AplicativoDeTarefas.Paginas.NovaTarefa
@@ -168,11 +169,8 @@ namespace AplicativoDeTarefas.Paginas.NovaTarefa
             try
             {
                 await _tarefaService.CriarTarefa(tarefa);
-                await Shell.Current.GoToAsync("..", new Dictionary<string, object>
-                {
-                    ["MensagemErro"] = "Tarefa salva com Sucesso!",
-                    ["MostrarAlertaErro"] = true
-                });
+                WeakReferenceMessenger.Default.Send(new DtoMessage { Mensagem = "Tarefa Criada com sucesso!",TipoAlerta =  TipoAlerta.Sucesso });
+                await Shell.Current.GoToAsync("..");
 
             }
             catch (Exception ex)

@@ -5,24 +5,23 @@
              x:Name="this"
              x:Class="AplicativoDeTarefas.Componentes.CardItens.TarefaCard">
     
-    <Border HeightRequest="120"
-            Padding="10"
-            StrokeShape="RoundRectangle 15"
-            BackgroundColor="White">
-        
-        <Border.Behaviors>
-            <toolkit:TouchBehavior
-                                   PressedScale="0.97"
-                                   PressedOpacity="0.7"
-                                   PressedAnimationDuration="250"
-                                   DefaultAnimationDuration="150"/>
-        </Border.Behaviors>
+    
         <Grid RowDefinitions="*,auto"
+              Background="White"
               ColumnDefinitions="auto,*"
               ColumnSpacing="20">
-            <Image Source="fundo.jpg"
-                   HeightRequest="80"
-                   WidthRequest="80"/>
+        <Grid.Shadow>
+            <Shadow Brush="Gray" Opacity="0.4"/>
+        </Grid.Shadow>
+            <Border HeightRequest="40"
+                    StrokeShape="RoundRectangle 30"
+                    WidthRequest="40">
+            <Label Text="{Binding PrimeiraLetra,Source={x:Reference this}}"
+                    TextColor="Black"
+                    FontSize="20"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"/>
+        </Border>
             <VerticalStackLayout Grid.Column="1">
                 <Label Text="{Binding Titulo,Source={x:Reference this}}"
                        FontSize="22"
@@ -59,6 +58,7 @@
                        HorizontalOptions="Center"
                        VerticalOptions="Center"/>
             </Border>
-        </Grid>
-    </Border>
+       
+    </Grid>
+    
 </ContentView>

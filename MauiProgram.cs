@@ -32,7 +32,7 @@ namespace AplicativoDeTarefas
                     fonts.AddFont("Poppins-ExtraBold.ttf", "PoppinsExtraBold");
                 });
             // Api Endereço
-            var apiBaseUrl = new Uri("http://192.168.1.101:5050/");
+            var apiBaseUrl = new Uri("http://10.208.239.190:5050/");
             // SessionService
             builder.Services.AddSingleton<ISessionService, SessionService>();
             builder.Services.AddHttpClient<ITarefaService, TarefaService>(client =>
@@ -58,6 +58,7 @@ namespace AplicativoDeTarefas
             builder.Services.AddTransient<PrincipalPageViewModel>();
 
             builder.Services.AddTransient<LoadingPage>();
+            builder.Services.AddTransient<LoadingPageViewModel>();
 
             builder.Services.AddTransient<TarefasPage>();
 
