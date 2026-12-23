@@ -4,24 +4,23 @@
              xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
              x:Name="this"
              x:Class="AplicativoDeTarefas.Componentes.CardItens.TarefaCard">
-    
-    
+
+    <Border Padding="10"
+            StrokeShape="Roundrectangle 15">
         <Grid RowDefinitions="*,auto"
               Background="White"
               ColumnDefinitions="auto,*"
               ColumnSpacing="20">
-        <Grid.Shadow>
-            <Shadow Brush="Gray" Opacity="0.4"/>
-        </Grid.Shadow>
+        
             <Border HeightRequest="40"
                     StrokeShape="RoundRectangle 30"
                     WidthRequest="40">
-            <Label Text="{Binding PrimeiraLetra,Source={x:Reference this}}"
-                    TextColor="Black"
-                    FontSize="20"
-                    VerticalOptions="Center"
-                    HorizontalOptions="Center"/>
-        </Border>
+                <Label Text="{Binding PrimeiraLetra,Source={x:Reference this}}"
+                        TextColor="Black"
+                        FontSize="20"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"/>
+            </Border>
             <VerticalStackLayout Grid.Column="1">
                 <Label Text="{Binding Titulo,Source={x:Reference this}}"
                        FontSize="22"
@@ -59,6 +58,6 @@
                        VerticalOptions="Center"/>
             </Border>
        
-    </Grid>
-    
+        </Grid>
+    </Border>
 </ContentView>

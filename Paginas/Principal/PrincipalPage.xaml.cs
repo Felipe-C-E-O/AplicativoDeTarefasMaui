@@ -3,7 +3,7 @@ namespace AplicativoDeTarefas.Paginas.Principal;
 public partial class PrincipalPage : ContentPage
 {
 	private readonly PrincipalPageViewModel _viewModel;
-	private CancellationTokenSource? _progssCts;
+	
 	public PrincipalPage(PrincipalPageViewModel viewModel)
 	{
 		InitializeComponent();
@@ -16,22 +16,13 @@ public partial class PrincipalPage : ContentPage
 		Active.IsRunning = true;
 		await Task.Delay(500);
 		await Conteudo.LoadViewAsync();
+		await Task.Delay(500);
+		await PopUpTarefaSelecionda.LoadViewAsync();
         await _viewModel.CarregarInformacoesPrincipais();
-        await CarregarProgresso();
 		Active.IsRunning = false;
 		
     }
 
-	public async Task CarregarProgresso()
-	{
-		
-	}
+	
 
-    protected override void OnDisappearing()
-    {
-        base.OnDisappearing();
-		_progssCts?.Cancel();
-		_progssCts?.Dispose();
-		_progssCts = null;
-    }
 }

@@ -1,0 +1,74 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AplicativoDeTarefas.PopUp.TarefaSelecionadaPopup"
+             InputTransparent="False">
+
+    <Grid Background="#90000000"
+          Padding="20"
+          RowDefinitions="0.4*,*,0.3*"
+          InputTransparent="False">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer />
+        </Grid.GestureRecognizers>
+
+        <!-- Carde -->
+        <Grid Grid.Row="1">
+            <Border StrokeShape="RoundRectangle 20"
+                    Padding="20"
+                    Margin="20"
+                    StrokeThickness="0"
+                    VerticalOptions="Fill"
+                    Background="White"
+                    HorizontalOptions="Fill">
+            <!-- Tarefa Selecionada -->
+                <VerticalStackLayout Spacing="5">
+                    <Grid ColumnDefinitions="*,auto">
+                        <Label Text="Lavar pratos"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Alta"
+                               VerticalTextAlignment="Center"
+                               TextColor="White"
+                               HorizontalTextAlignment="Center"
+                               WidthRequest="80"
+                               Grid.Column="1"
+                               Background="Red"/>
+                    </Grid>
+                    <Label Text="Lavar Pratos antes de Dormi"
+                           Margin="0,20,0,0"/>
+                    <Label Text="Status"
+                           Margin="0,20,0,0"/>
+                    <Border Background="Orange"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10"
+                            HeightRequest="40">
+                        <Label Text="Pendente"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"/>
+                    </Border>
+
+                    <Label Text="Participantes"/>
+                    <Grid Background="Gray"
+                          HeightRequest="50">
+                        
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10"
+                          Padding="10">
+                        <Button Text="Concluir"
+                                Background="Green"/>
+                        <Button Text="Cancelar"
+                                Grid.Column="1"
+                                Background="Red"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <ImageButton Source="fechar.png"
+                         HorizontalOptions="Start"
+                         VerticalOptions="Start"
+                         HeightRequest="20"
+                         WidthRequest="20"/>
+        </Grid>
+    </Grid>
+</ContentView>

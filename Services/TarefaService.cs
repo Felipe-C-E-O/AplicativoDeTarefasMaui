@@ -48,6 +48,11 @@ namespace AplicativoDeTarefas.Services
         {
             throw new NotImplementedException();
         }
+        public async Task<ResulmoTarefasDto> BuscarResumoTarefa(int id)
+        {
+            var tarefas = await _httpCliente.GetFromJsonAsync<ResulmoTarefasDto>($"Tarefa/BuscarResulmoHoje/{id}");
+            return tarefas;
+        }
 
       
     }

@@ -1,20 +1,21 @@
 
     <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="AplicativoDeTarefas.Paginas.Principal.PrincipalPage"
-             Shell.NavBarIsVisible="True"
-             Shell.TitleColor="White"
-             Shell.BackgroundColor="{StaticResource CorTema}"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:TarefaCard="clr-namespace:AplicativoDeTarefas.Componentes.CardItens"
-             xmlns:Alerta="clr-namespace:AplicativoDeTarefas.Componentes.Alertas"
-             xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
-             xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
-             xmlns:LazyView="clr-namespace:AplicativoDeTarefas.Lazy"
-             x:DataType="ViewModel:PrincipalPageViewModel"
-             xmlns:View="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
-             Shell.TabBarIsVisible="True"
-             Title="Home">
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 x:Class="AplicativoDeTarefas.Paginas.Principal.PrincipalPage"
+                 Shell.NavBarIsVisible="True"
+                 Shell.TitleColor="White"
+                 Shell.BackgroundColor="{StaticResource CorTema}"
+                 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+                 xmlns:TarefaCard="clr-namespace:AplicativoDeTarefas.Componentes.CardItens"
+                 xmlns:Alerta="clr-namespace:AplicativoDeTarefas.Componentes.Alertas"
+                 xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
+                 xmlns:ViewModel="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
+                 xmlns:LazyView="clr-namespace:AplicativoDeTarefas.Lazy"
+                 xmlns:PopUp="clr-namespace:AplicativoDeTarefas.PopUp"
+                 x:DataType="ViewModel:PrincipalPageViewModel"
+                 xmlns:View="clr-namespace:AplicativoDeTarefas.Paginas.Principal"
+                 Shell.TabBarIsVisible="True"
+                 Title="Home">
     
     <ContentPage.Behaviors>
         <toolkit:StatusBarBehavior StatusBarColor="{StaticResource CorTema}"
@@ -24,7 +25,10 @@
     <LazyView:LazyView IsVisible="True"
                         x:Name="Conteudo"
                         TipoViewCustomizada="{x:Type View:PrincipalPageLazyView}"/>
-    <ActivityIndicator x:Name="Active"
+        <LazyView:LazyView IsVisible="True"
+                        x:Name="PopUpTarefaSelecionda"
+                        TipoViewCustomizada="{x:Type PopUp:TarefaSelecionadaPopup}"/>
+        <ActivityIndicator x:Name="Active"
                        Color="{StaticResource CorTema}"
                        VerticalOptions="Center"/>
     </Grid>

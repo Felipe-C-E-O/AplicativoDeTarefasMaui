@@ -68,7 +68,6 @@ public partial class AlertaMensage : ContentView
             this.TranslateToAsync(0, 30, 250, Easing.CubicInOut)
             );
         this.IsVisible = false;
-        Mensagem = "";
         Show = false;
     }
 }

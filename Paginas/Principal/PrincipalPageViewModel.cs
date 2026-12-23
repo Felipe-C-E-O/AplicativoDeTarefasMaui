@@ -20,10 +20,20 @@ namespace AplicativoDeTarefas.Paginas.Principal
         [ObservableProperty]
         private bool mostrarAlertaErro;
         #endregion
+
+        public string TarefasPraHoje
+        {
+            get => $"{TarefasPraHojeConcludas}/{TotalDeTarefasPraHoje} Tarefas"; 
+        }
+
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(TarefasPraHoje))]
         private int totalDeTarefasPraHoje;
+
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(TarefasPraHoje))]
         private int tarefasPraHojeConcludas;
+
         [ObservableProperty]
         private double progressAtual;
         [ObservableProperty]
@@ -57,11 +67,24 @@ namespace AplicativoDeTarefas.Paginas.Principal
         {
             await Shell.Current.GoToAsync(nameof(NovaTarefaPage));
         }
+        [RelayCommand]
+        public async void Logof()
+        {
+           var resposta =  await Shell.Current.DisplayAlertAsync("Confirmação","Deseja Efetuar Logof","Sim","Não");
+            if(resposta)
+            {
+                _sessionService.EncerrarSessao();
+                await Shell.Current.GoToAsync("///Login");
+            }
+            return;
+            
+        }
         public async Task CarregarInformacoesPrincipais()
         {
             usuarioSessao = _sessionService.UsuarioAtual;
             NomeUsuarioLogado = usuarioSessao.Nome;
             await CarregarTarefasRecentes();
+            await BuscarResumoDeTarefas();
             await Task.CompletedTask;
         }
         private async Task CarregarTarefasRecentes()
@@ -81,6 +104,14 @@ namespace AplicativoDeTarefas.Paginas.Principal
             }
            
         }
+        private async Task BuscarResumoDeTarefas()
+        {
+            var tarefasTotal = await _tarefaService.BuscarResumoTarefa(_sessionService.UsuarioAtual.Id);
+            TotalDeTarefasPraHoje = tarefasTotal.TotalTarefaHoje;
+            TarefasPraHojeConcludas = tarefasTotal.TotalTarefasConcluidas;
+            double progresso = ((double)tarefasTotal.TotalTarefasConcluidas / tarefasTotal.TotalTarefaHoje);
+            ProgressAtual = progresso;
+        }
         public void Receive(DtoMessage mensagem)
         {
             if (string.IsNullOrWhiteSpace(mensagem.Mensagem))
@@ -88,5 +119,6 @@ namespace AplicativoDeTarefas.Paginas.Principal
             MensagemErro = mensagem.Mensagem;
             MostrarAlertaErro = true;
         }
+
     }
 }

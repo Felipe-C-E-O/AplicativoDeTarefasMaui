@@ -23,6 +23,8 @@ public partial class LoadingPage : ContentPage
         var usuarioValido = false;
         try
         {
+            if (!_sessionService.EstaAutenticado)
+                throw new Exception(" Efetue o Login");
              usuarioValido = await _viewMode.UsuarioValido(_sessionService.UsuarioAtual.Email, _sessionService.UsuarioAtual.Senha);
         }
         catch

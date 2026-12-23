@@ -13,6 +13,6 @@ namespace AplicativoDeTarefas.Services
         Task DeletarTarefa(int id);
         Task<TarefaDto> EditarTarefa(TarefaDto tarefaDto);
         Task<List<TarefaDto>> BuscarPorStatus(Status status);
-
+        Task<ResulmoTarefasDto> BuscarResumoTarefa(int id);
     }
 }
