@@ -27,11 +27,11 @@ namespace AplicativoDeTarefas.Paginas.Principal
         private bool popUpTarefaIsVisible;
         #endregion
 
+        #region Propriedades para Resumo de Tarefas
         public string TarefasPraHoje
         {
             get => $"{TarefasPraHojeConcludas}/{TotalDeTarefasPraHoje} Tarefas"; 
         }
-
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(TarefasPraHoje))]
         private int totalDeTarefasPraHoje;
@@ -42,21 +42,28 @@ namespace AplicativoDeTarefas.Paginas.Principal
 
         [ObservableProperty]
         private double progressAtual;
+        #endregion
+
         [ObservableProperty]
         private ObservableCollection<TarefaDto> listaDeTarefas = new();
-
+        #region Serviços
         private readonly ISessionService _sessionService;
         private UsuarioSessao usuarioSessao;
         private ITarefaService _tarefaService;
 
         [ObservableProperty]
         private string nomeUsuarioLogado;
-        
+        #endregion
         public string PrimeiraLetraUsuarioLogado
         {
             get => _sessionService.UsuarioAtual.Nome.Substring(0, 1);
         }
-       
+
+        #region Propriedades Para TarefaSelecionada
+        [ObservableProperty]
+        private TarefaSelecionadaDto tarefaSelecionada;
+        #endregion
+
         public PrincipalPageViewModel(ISessionService sessionService,ITarefaService tarefaService)
         {
             _sessionService = sessionService;
@@ -89,6 +96,23 @@ namespace AplicativoDeTarefas.Paginas.Principal
         public void MostrarPopUpTarefaSelecionada()
         {
             PopUpTarefaIsVisible = true;
+        }
+        [RelayCommand]
+        public async Task BuscarTarefaPorId(TarefaDto tarefaSelecionada)
+        {
+            
+            try
+            {
+                MostrarPopUpTarefaSelecionada();
+                TarefaSelecionada = null;
+                var tarefa = await _tarefaService.BuscarPorId(tarefaSelecionada.Id);
+                TarefaSelecionada = tarefa;
+            }
+            catch (Exception ex)
+            {
+                MensagemErro = ex.Message;
+                MostrarAlertaErro = true;
+            }
         }
         public async Task CarregarInformacoesPrincipais()
         {

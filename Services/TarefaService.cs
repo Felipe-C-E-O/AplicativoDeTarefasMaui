@@ -1,5 +1,4 @@
 ﻿
-
 using AplicativoDeTarefas.Models;
 using AplicativoDeTarefas.Session;
 using System.Net.Http.Json;
@@ -15,9 +14,10 @@ namespace AplicativoDeTarefas.Services
             _httpCliente = httpClient;
             _sessionService = sessionService;
         }
-        public Task<TarefaDto> BuscarPorId(int id)
+        public async Task<TarefaSelecionadaDto> BuscarPorId(int id)
         {
-            throw new NotImplementedException();
+            var tarefa = await _httpCliente.GetFromJsonAsync<TarefaSelecionadaDto>($"Tarefa/BuscarPorId/{id}");
+            return tarefa;
         }
 
         public Task<List<TarefaDto>> BuscarPorStatus(Status status)

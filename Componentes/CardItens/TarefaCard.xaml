@@ -8,7 +8,8 @@
     <Border Padding="10"
             StrokeShape="Roundrectangle 15">
         <Border.GestureRecognizers>
-            <TapGestureRecognizer Command="{Binding Command,Source={x:Reference this}}"/>
+            <TapGestureRecognizer Command="{Binding Command,Source={x:Reference this}}"
+                                  CommandParameter="{Binding CommandParameter,Source={x:Reference this}}"/>
         </Border.GestureRecognizers>
         <Grid RowDefinitions="*,auto"
               Background="White"

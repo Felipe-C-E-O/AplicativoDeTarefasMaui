@@ -1,10 +1,11 @@
 using AplicativoDeTarefas.Models;
+using System.Windows.Input;
 
 namespace AplicativoDeTarefas.PopUp;
 
 public partial class TarefaSelecionadaPopup : ContentView
 {
-	public static BindableProperty TarefaProperty = BindableProperty.Create(nameof(Tarefa), typeof(TarefaSelecionadaDto), typeof(TarefaSelecionadaPopup));
+	public static BindableProperty TarefaProperty = BindableProperty.Create(nameof(Tarefa), typeof(TarefaSelecionadaDto), typeof(TarefaSelecionadaPopup),defaultBindingMode:BindingMode.TwoWay);
     public TarefaSelecionadaDto Tarefa
 	{
 		get => (TarefaSelecionadaDto)GetValue(TarefaProperty);
@@ -15,6 +16,18 @@ public partial class TarefaSelecionadaPopup : ContentView
     {
         get => (bool)GetValue(VisivelProperty);
         set => SetValue(VisivelProperty, value);
+    }
+    public static BindableProperty ConcluirCommandProperty = BindableProperty.Create(nameof(ConcluirCommand), typeof(ICommand), typeof(TarefaSelecionadaPopup));
+    public ICommand ConcluirCommand
+    {
+        get => (ICommand)GetValue(ConcluirCommandProperty);
+        set => SetValue(ConcluirCommandProperty, value);
+    }
+    public static BindableProperty CancelarCommandProperty = BindableProperty.Create(nameof(CancelarCommand), typeof(ICommand), typeof(TarefaSelecionadaPopup));
+    public ICommand CancelarCommand
+    {
+        get => (ICommand)GetValue(CancelarCommandProperty);
+        set => SetValue(CancelarCommandProperty, value);
     }
 
     public static async void VisivelChanged(BindableObject bindable, object oldValue, object newValue)

@@ -38,6 +38,13 @@ public partial class TarefaCard : ContentView
         set => SetValue(CommandProperty, value);
     }
 
+    public static readonly BindableProperty CommandParameterProperty = BindableProperty.Create(nameof(CommandParameter), typeof(object), typeof(TarefaCard));
+    public object? CommandParameter
+    {
+        get => (object?)GetValue(CommandParameterProperty);
+        set => SetValue(CommandParameterProperty, value);
+    }
+
     public TarefaCard()
 	{
 		InitializeComponent();

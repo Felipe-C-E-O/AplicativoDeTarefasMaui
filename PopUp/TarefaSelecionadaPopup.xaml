@@ -1,7 +1,9 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AplicativoDeTarefas.PopUp.TarefaSelecionadaPopup"
+             xmlns:Models="clr-namespace:AplicativoDeTarefas.Models"
              Visivel="{Binding PopUpTarefaIsVisible,Mode=TwoWay}"
+             Tarefa="{Binding TarefaSelecionada}"
              x:Name="this"
              InputTransparent="False">
 
@@ -27,19 +29,32 @@
             <!-- Tarefa Selecionada -->
                 <VerticalStackLayout Spacing="5">
                     <Grid ColumnDefinitions="*,auto">
-                        <Label Text="Lavar pratos"
+                        <Label Text="{Binding Tarefa.Titulo,Source={x:Reference this}}"
                                FontSize="18"
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
-                        <Label Text="Alta"
+                        <Label Text="{Binding Tarefa.Prioridade,Source={x:Reference this}}"
                                VerticalTextAlignment="Center"
                                TextColor="White"
                                HorizontalTextAlignment="Center"
                                WidthRequest="80"
                                Grid.Column="1"
-                               Background="Red"/>
+                               Background="Red">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Tarefa.Prioridade,Source={x:Reference this}}"
+                                             Value="{Static Models:Prioridade.Baixa}">
+                                    <Setter Property="Background" Value="Blue"/>
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Tarefa.Prioridade,Source={x:Reference this}}"
+                                             Value="{Static Models:Prioridade.Media}">
+                                    <Setter Property="Background" Value="Orange"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
                     </Grid>
-                    <Label Text="Lavar Pratos antes de Dormi"
+                    <Label Text="{Binding Tarefa.Descricao,Source={x:Reference this}}"
                            Margin="0,20,0,0"/>
                     <Label Text="Status"
                            Margin="0,20,0,0"/>
@@ -47,22 +62,38 @@
                             StrokeThickness="0"
                             StrokeShape="RoundRectangle 10"
                             HeightRequest="40">
-                        <Label Text="Pendente"
+                        <Label Text="{Binding Tarefa.Status,Source={x:Reference this}}"
                                VerticalOptions="Center"
                                HorizontalOptions="Center"/>
                     </Border>
 
                     <Label Text="Participantes"/>
-                    <Grid Background="Gray"
-                          HeightRequest="50">
-                        
-                    </Grid>
+                    <CollectionView ItemsSource="{Binding Tarefa.UsuariosVinculados,Source={x:Reference this}}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal"
+                                               ItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="Models:UsuarioModel">
+                                <Border Background="{StaticResource CorTema}"
+                                        StrokeShape="RoundRectangle 25"
+                                        HeightRequest="50"
+                                        WidthRequest="50">
+                                    <Label Text="{Binding PrimeiraLetra}"
+                                           VerticalOptions="Center"
+                                           HorizontalOptions="Center"/>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                     <Grid ColumnDefinitions="*,*"
                           ColumnSpacing="10"
                           Padding="10">
                         <Button Text="Concluir"
+                                Command="{Binding ConcluirCommand,Source={Reference this}}"
                                 Background="Green"/>
                         <Button Text="Cancelar"
+                                Command="{Binding CancelarCommand,Source={Reference this}}"
                                 Grid.Column="1"
                                 Background="Red"/>
                     </Grid>
@@ -70,7 +101,7 @@
             </Border>
             <ImageButton Source="fechar.png"
                          Clicked="ImageButton_Clicked"
-                         HorizontalOptions="Start"
+                         HorizontalOptions="End"
                          VerticalOptions="Start"
                          HeightRequest="20"
                          WidthRequest="20"/>

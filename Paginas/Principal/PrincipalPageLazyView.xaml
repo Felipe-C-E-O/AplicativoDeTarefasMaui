@@ -133,7 +133,8 @@
                             <DataTemplate x:DataType="Models:TarefaDto">
                                 <TarefaCard:TarefaCard
                                         Titulo="{Binding Titulo}"
-                                        Command="{Binding BindingContext.MostrarPopUpTarefaSelecionadaCommand,Source={x:Reference This}}"
+                                        Command="{Binding BindingContext.BuscarTarefaPorIdCommand,Source={x:Reference This}}"
+                                        CommandParameter="{Binding .}"
                                         Descricao="{Binding Descricao}"
                                         Status="{Binding Status}"
                                         PrimeiraLetra="{Binding PrimeiraLetra}"/>

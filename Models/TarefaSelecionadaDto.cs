@@ -11,6 +11,8 @@ namespace AplicativoDeTarefas.Models
         [ObservableProperty]
         private string titulo;
         [ObservableProperty]
+        private Status status;
+        [ObservableProperty]
         private string descricao;
         [ObservableProperty]
         private Prioridade prioridade;
