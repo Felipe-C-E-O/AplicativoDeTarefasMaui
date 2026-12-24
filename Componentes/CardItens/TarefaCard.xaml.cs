@@ -1,4 +1,5 @@
 using AplicativoDeTarefas.Models;
+using System.Windows.Input;
 
 namespace AplicativoDeTarefas.Componentes.CardItens;
 
@@ -29,6 +30,12 @@ public partial class TarefaCard : ContentView
     {
         get => (string)GetValue(PrimeiraLetraProperty);
         set => SetValue(PrimeiraLetraProperty, value);
+    }
+    public static readonly BindableProperty CommandProperty = BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(TarefaCard));
+    public ICommand Command
+    {
+        get => (ICommand)GetValue(CommandProperty);
+        set => SetValue(CommandProperty, value);
     }
 
     public TarefaCard()

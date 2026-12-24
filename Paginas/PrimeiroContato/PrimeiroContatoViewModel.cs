@@ -132,6 +132,7 @@ namespace AplicativoDeTarefas.Paginas.PrimeiroContato
                      Senha = Senha
                 };
                 await _usuarioService.CriarUsuario(usuario);
+                EtapaAtual = EtapaPrimeiroContato.Entrar;
             }
             catch (Exception ex)
             {

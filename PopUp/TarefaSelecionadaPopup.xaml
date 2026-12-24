@@ -1,9 +1,12 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AplicativoDeTarefas.PopUp.TarefaSelecionadaPopup"
+             Visivel="{Binding PopUpTarefaIsVisible,Mode=TwoWay}"
+             x:Name="this"
              InputTransparent="False">
 
     <Grid Background="#90000000"
+          x:Name="Fundo"
           Padding="20"
           RowDefinitions="0.4*,*,0.3*"
           InputTransparent="False">
@@ -12,7 +15,8 @@
         </Grid.GestureRecognizers>
 
         <!-- Carde -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="1"
+              x:Name="CardePrincipal">
             <Border StrokeShape="RoundRectangle 20"
                     Padding="20"
                     Margin="20"
@@ -65,6 +69,7 @@
                 </VerticalStackLayout>
             </Border>
             <ImageButton Source="fechar.png"
+                         Clicked="ImageButton_Clicked"
                          HorizontalOptions="Start"
                          VerticalOptions="Start"
                          HeightRequest="20"

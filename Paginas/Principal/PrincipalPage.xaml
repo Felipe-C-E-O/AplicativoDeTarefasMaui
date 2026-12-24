@@ -25,9 +25,9 @@
     <LazyView:LazyView IsVisible="True"
                         x:Name="Conteudo"
                         TipoViewCustomizada="{x:Type View:PrincipalPageLazyView}"/>
-        <LazyView:LazyView IsVisible="True"
-                        x:Name="PopUpTarefaSelecionda"
-                        TipoViewCustomizada="{x:Type PopUp:TarefaSelecionadaPopup}"/>
+        <LazyView:LazyView x:Name="PopUpTarefaSelecionda"
+                           IsVisible="{Binding PopUpTarefaIsVisible}"
+                           TipoViewCustomizada="{x:Type PopUp:TarefaSelecionadaPopup}"/>
         <ActivityIndicator x:Name="Active"
                        Color="{StaticResource CorTema}"
                        VerticalOptions="Center"/>

@@ -13,16 +13,24 @@ public partial class PrincipalPage : ContentPage
     protected override async void OnNavigatedTo(NavigatedToEventArgs args)
     {
         base.OnNavigatedTo(args);
-		Active.IsRunning = true;
-		await Task.Delay(500);
-		await Conteudo.LoadViewAsync();
-		await Task.Delay(500);
-		await PopUpTarefaSelecionda.LoadViewAsync();
-        await _viewModel.CarregarInformacoesPrincipais();
-		Active.IsRunning = false;
-		
+
+        Active.IsRunning = true;
+        try
+        {
+            await _viewModel.CarregarInformacoesPrincipais();
+            await Task.Delay(500);
+            await Conteudo.LoadViewAsync();
+            await Task.Delay(1000);
+            await PopUpTarefaSelecionda.LoadViewAsync();
+        }
+        catch
+        {
+
+        }
+        finally
+        {
+            Active.IsRunning = false;
+        }
+
     }
-
-	
-
 }

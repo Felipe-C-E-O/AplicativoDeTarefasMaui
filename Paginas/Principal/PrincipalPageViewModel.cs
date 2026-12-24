@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using System.Collections.ObjectModel;
 
 
+
 namespace AplicativoDeTarefas.Paginas.Principal
 {
    
@@ -19,6 +20,11 @@ namespace AplicativoDeTarefas.Paginas.Principal
         private string mensagemErro;
         [ObservableProperty]
         private bool mostrarAlertaErro;
+        #endregion
+
+        #region Propriedades de Controle PopUpTarefaSelecionada
+        [ObservableProperty]
+        private bool popUpTarefaIsVisible;
         #endregion
 
         public string TarefasPraHoje
@@ -78,6 +84,11 @@ namespace AplicativoDeTarefas.Paginas.Principal
             }
             return;
             
+        }
+        [RelayCommand]
+        public void MostrarPopUpTarefaSelecionada()
+        {
+            PopUpTarefaIsVisible = true;
         }
         public async Task CarregarInformacoesPrincipais()
         {
